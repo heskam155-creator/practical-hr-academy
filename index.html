@@ -65,7 +65,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-form2 *{box-sizing:border-box}
 #v-form2{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
 #v-form2 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#v-form2 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+#v-form2 .wrap{max-width:1092px;margin:0 auto;padding:0 18px}
 #v-form2 main{padding:24px 0 56px}
 #v-form2 h1{font-size:clamp(22px,4vw,30px);margin:0 0 4px}
 #v-form2 .sub{color:var(--mute);margin:0 0 18px}
@@ -115,7 +115,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-form2 table.dt .x{border:0;background:none;color:var(--bad);cursor:pointer;font-size:16px;padding:6px}
 #v-form2 .num{direction:ltr;text-align:center}
 #v-form2 .empty{padding:26px;text-align:center;color:var(--mute)}
-#v-form2 #f2-stage-w{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#8E98AD;padding:12px}
+#v-form2 #f2-stage-w{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#8E98AD;padding:12px}
 #v-form2 #f2-stage{width:1065px;transform-origin:top right}
 
 /* ===== الورقة (دائماً بيضاء بنص أسود) ===== */
@@ -153,7 +153,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-form2 .f2-page .gd{font-size:15px;line-height:2.2;padding:10px 24px}
 #v-form2 .f2-page .gd h2{text-decoration:underline;font-size:22px;margin-bottom:20px}
 
-@media (max-width:700px){#v-form2 .wrap{padding:0 10px}#v-form2 .b{padding:9px 12px;font-size:14px}}
+@media (max-width:700px){#v-form2 .wrap{padding:0 10px}#v-form2 .b{padding:9px 12px;font-size:14px}#v-form2 .grid{grid-template-columns:1fr 1fr;gap:10px}#v-form2 .btns .b{flex:1 1 44%;white-space:normal}#v-form2 .card{padding:14px}#v-form2 .stats{grid-template-columns:1fr 1fr}}
 @media print{
  body.pf2>*:not(#v-form2){display:none!important}
  body.pf2::before{display:none!important}
@@ -180,6 +180,70 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-form2 .f2-page table.sm th{background:#EEE;font-size:14px}
 #v-form2 .f2-page .gd p{margin:0 0 10px}
 </style>
+<style id="pay-css">#v-calculators .gdrop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute);margin:14px 0 12px;background:var(--field)}
+#v-calculators .gdrop.on{border-color:var(--gold)}
+#v-calculators .gbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#v-calculators .gb{font:inherit;font-weight:500;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+#v-calculators .gb:hover{border-color:var(--gold)}
+#v-calculators .gb.pri{background:var(--navy);color:#fff;border-color:var(--gold)}
+#v-calculators .gb.dng{color:#B42318}
+#v-calculators .gmsg{border-radius:10px;padding:9px 12px;font-size:14px;margin:0 0 12px;display:none}
+#v-calculators .gmsg.on{display:block}
+#v-calculators .gmsg.err{background:#FEECEB;color:#B42318}#v-calculators .gmsg.ok{background:#E3F6EC;color:#067647}#v-calculators .gmsg.inf{background:#FFF4D6;color:#9A6700}
+#v-calculators .gstats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+#v-calculators .gstats>div{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#v-calculators .gstats small{display:block;color:var(--mute);font-size:12px}
+#v-calculators .gstats b{font-size:17px}
+#v-calculators .gtw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:520px}
+#v-calculators table.gt{border-collapse:collapse;min-width:1250px;width:100%;font-size:13px}
+#v-calculators table.gt th{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:500;padding:8px 6px;white-space:nowrap;z-index:1}
+#v-calculators table.gt td{border-top:1px solid var(--line);padding:6px;text-align:center;white-space:nowrap}
+#v-calculators table.gt td.nm{text-align:right;white-space:normal;min-width:140px}
+#v-calculators table.gt td.nt{white-space:normal;min-width:180px;font-size:12px;color:#9A6700;text-align:right}
+#v-calculators table.gt td.er{color:#B42318}
+#v-calculators table.gt tr.tot td{font-weight:700;background:var(--field);border-top:2px solid var(--gold)}
+#v-calculators table.gt td.nn{font-weight:700;color:var(--gold-d)}
+#calculators__pp{display:none}
+@media print{
+ body.ppay>*:not(#v-calculators){display:none!important}
+ body.ppay::before{display:none!important}
+ body.ppay{background:#fff!important;padding:0!important;margin:0!important}
+ body.ppay #v-calculators{display:block!important;background:#fff!important;min-height:0!important;padding:0!important}
+ body.ppay #v-calculators main{padding:0!important}
+ body.ppay #v-calculators .wrap{max-width:none!important;padding:0!important}
+ body.ppay #v-calculators .wrap>*:not(#calculators__pp){display:none!important}
+ body.ppay #calculators__pp{display:block!important;color:#000;background:#fff;direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #calculators__pp h2{font-size:16px;margin:0 0 4px;text-align:center}
+ #calculators__pp .pm{font-size:10.5px;text-align:center;margin:0 0 8px;color:#222}
+ #calculators__pp table{width:100%;border-collapse:collapse;font-size:9.5px}
+ #calculators__pp th,#calculators__pp td{border:1px solid #000;padding:2px 3px;text-align:center;color:#000}
+ #calculators__pp th{background:#E6E6E6;font-weight:700}
+ #calculators__pp td.nm{text-align:right}
+ #calculators__pp thead{display:table-header-group}
+ #calculators__pp tr{break-inside:avoid;page-break-inside:avoid}
+ #calculators__pp tr.tot td{font-weight:700;background:#EEE}
+ #calculators__pp .fn{font-size:9px;margin-top:6px;color:#333}
+}
+
+#v-calculators .seg button{font-size:14px;line-height:1.4}
+#v-calculators table.gt th:first-child,#v-calculators table.gt td:first-child{position:sticky;right:0;width:34px;min-width:34px;background:var(--card);z-index:2}
+#v-calculators table.gt th:nth-child(2),#v-calculators table.gt td:nth-child(2){position:sticky;right:34px;background:var(--card);z-index:2;box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}
+#v-calculators table.gt th:first-child,#v-calculators table.gt th:nth-child(2){background:var(--navy);z-index:3}
+#v-calculators table.gt tr.tot td:first-child,#v-calculators table.gt tr.tot td:nth-child(2){background:var(--field)}
+#v-calculators table.gt tr.tot td[colspan]{position:static;box-shadow:none}
+@media (hover:none){#v-calculators .gdt{display:none}}
+@media (max-width:640px){#v-calculators .gstats{grid-template-columns:1fr 1fr}#v-calculators .gstats b{font-size:15px}#v-calculators .gbtns .gb{flex:1 1 44%}}
+</style>
+<style id="site-polish">
+@media(min-width:900px){.qa{grid-template-columns:repeat(5,1fr)}}
+#v-calculators input:not([type=checkbox]),#v-calculators select{min-height:46px}
+#v-calculators select{height:46px}
+#v-calculators .f label{align-content:space-between}
+#v-calculators.gwide .wrap{max-width:1092px}
+#v-calculators #calculators__scope{max-width:420px;margin-inline:auto 0}
+#v-calculators #calculators__scope button{font-weight:500}
+#v-calculators #calculators__scope button[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+</style>
 </head>
 <body>
 <div id="top"><div class="in"><a class="lg" href="#home">Practical <b>HR</b> Academy</a><nav aria-label="التنقل الرئيسي"><a href="#home" data-r="home">الرئيسية</a><a href="#videos" data-r="videos">الفيديوهات</a><a href="#calculators" data-r="calculators">الحاسبات</a><a href="#form2" data-r="form2">استمارة 2</a><a href="#advisor" data-r="advisor">المستشار الذكي</a><a href="#library" data-r="library">المكتبة القانونية</a></nav></div></div>
@@ -202,7 +266,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 <div class="tag">تعلّم • طبّق • طوّر مستقبلك المهني</div>
 </div></div>
 
-<section class="qs"><div class="qw"><h2>ابدأ من هنا</h2><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><section id="home__services"><div class="wrap">
+<section class="qs"><div class="qw"><h2>ابدأ من هنا</h2><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#form2"><span class="qi" aria-hidden="true">📝</span><b>استمارة 2 تأمينات</b><small>ارفع شيت Excel واطبع الاستمارة PDF</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><section id="home__services"><div class="wrap">
 <h2>خدمات الأكاديمية</h2><p class="sub">ست مسارات تغطي ما يحتاجه أخصائي الموارد البشرية يومياً.</p>
 <div class="grid">
 <div class="card"><h3>قانون العمل المصري</h3><p>شرح المواد والتطبيقات العملية</p><small>Labor Law</small></div>
@@ -269,13 +333,15 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 </div>
 
 <section class="card" role="tabpanel" id="calculators__p0" aria-labelledby="calculators__t0">
+<div class="seg" id="calculators__scope" role="group" aria-label="نطاق الحساب"><button type="button" id="calculators__sc0" aria-pressed="true">حساب فردي</button><button type="button" id="calculators__sc1" aria-pressed="false">حساب جماعي (رفع Excel)</button></div>
+<div id="calculators__ind">
 <div class="seg" role="group" aria-label="اتجاه الحساب"><button type="button" id="calculators__m0" aria-pressed="true">من الإجمالي إلى الصافي</button><button type="button" id="calculators__m1" aria-pressed="false">من الصافي إلى الإجمالي</button></div>
 <div class="f">
 <label>سنة الحساب<select id="calculators__yr"><option>2026</option><option>2027</option></select></label>
 <label>الموقف التأميني<select id="calculators__st"><option>متعاقد بدون تأمينات</option><option selected>متعاقد</option><option>مُعار</option><option>إجازة خاصة</option><option>مُعار – التأمين الصحي الشامل</option><option>متعاقد – التأمين الصحي الشامل</option><option>متعاقد فوق السن</option><option>متعاقد أول شهر</option><option>صاحب عمل</option></select></label>
-<label id="calculators__gL">إجمالي الراتب الشهري – الأجر الشامل (جنيه)<input id="calculators__gross" type="number" inputmode="decimal" min="0" value="15000"></label>
-<label id="calculators__nL" hidden>صافي الراتب المطلوب (جنيه)<input id="calculators__netIn" type="number" inputmode="decimal" min="0" value="12000"></label>
-<label id="calculators__dL" hidden>عدد أيام العمل الفعلية (أقل من 30)<input id="calculators__days" type="number" inputmode="numeric" min="1" max="30" value="15"></label>
+<label id="calculators__gL">إجمالي الراتب الشهري – الأجر الشامل (جنيه)<input id="calculators__gross" type="number" inputmode="decimal" min="0" placeholder="0"></label>
+<label id="calculators__nL" hidden>صافي الراتب المطلوب (جنيه)<input id="calculators__netIn" type="number" inputmode="decimal" min="0" placeholder="0"></label>
+<label id="calculators__dL" hidden>عدد أيام العمل الفعلية (أقل من 30)<input id="calculators__days" type="number" inputmode="numeric" min="1" max="30" placeholder="0"></label>
 <label>الأجر التأميني (اختياري)<input id="calculators__ins" type="number" inputmode="decimal" min="0" placeholder="يساوي الإجمالي إن تُرك فارغاً"></label>
 <label class="ck"><input id="calculators__ex30" type="checkbox"> تفعيل إعفاء 30% (الأجر التأميني = الأجر الشامل ÷ 1.30)</label>
 <label class="ck"><input id="calculators__mf" type="checkbox" checked> خصم صندوق دعم الشهداء (0.05% من الأجر الشامل)</label>
@@ -300,14 +366,44 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 <div id="calculators__warn" style="margin-top:8px;color:var(--gold);font-size:13px"></div>
 <details class="dt"><summary>تفاصيل الاشتراكات حسب الموقف التأميني</summary><div id="calculators__dtl"></div></details></div>
 <p class="note">حساب تقديري. معادلة الوعاء الضريبي: (راتب الشهر − تأمينات الموظف − التأمين الصحي الشامل) × 360 ÷ أيام العمل − الإعفاء الشخصي (20,000 أو 30,000 لذوي الإعاقة)، مقرّباً لأسفل لأقرب 10 جنيه. ثم تُحسب الضريبة بالشرائح التصاعدية (حتى 27.5%) وتُقسم على 360 وتُضرب في أيام العمل. في حالة "متعاقد أول شهر" يُحسب راتب الشهر بنسبة أيام العمل ÷ 30 من الأجر الشامل، ويُحسب صندوق الشهداء على راتب الشهر. التأمين الصحي الشامل يُحسب على الأجر الشامل. عند تفعيل إعفاء 30% يُحسب الأجر التأميني بقسمة الأجر الشامل على 1.30 مع بقاء حدّي الأجر التأميني. حدّا الأجر التأميني: من 2,700 إلى 16,700 جنيه لعام 2026، ومن 3,200 إلى 19,300 جنيه لعام 2027. وفي 2027 تزيد نسبة تأمين الشيخوخة والعجز والوفاة 1% مناصفة (0.5% على الموظف و0.5% على صاحب العمل، وصاحب العمل المؤمَّن على نفسه 22% بدل 21%). لا يشمل البدلات المعفاة ولا الرسوم الأخرى، وقد تختلف طريقة احتساب جهة العمل. في الحساب العكسي قد لا يوجد أجر شامل يعطي الصافي بالضبط عند حدود الشرائح العليا.</p>
+</div>
+<div id="calculators__grp" hidden>
+<div class="seg" role="group" aria-label="اتجاه الحساب الجماعي"><button type="button" id="calculators__gm0" aria-pressed="true">من الإجمالي إلى الصافي</button><button type="button" id="calculators__gm1" aria-pressed="false">من الصافي إلى الإجمالي</button></div>
+<div class="f">
+<label>سنة الحساب<select id="calculators__gyr"><option>2026</option><option>2027</option></select></label>
+<label>الموقف التأميني الافتراضي<select id="calculators__gst"></select></label>
+<label>أيام العمل (لموقف «أول شهر»)<input id="calculators__gdays" type="number" inputmode="numeric" min="1" max="30" placeholder="0"></label>
+<label class="ck"><input id="calculators__gex30" type="checkbox"> تفعيل إعفاء 30% (الأجر التأميني = الأجر الشامل ÷ 1.30)</label>
+<label class="ck"><input id="calculators__gmf" type="checkbox" checked> خصم صندوق دعم الشهداء (0.05% من الأجر الشامل)</label>
+<label class="ck"><input id="calculators__gdis" type="checkbox"> الجميع من ذوي الإعاقة (5%): الإعفاء الشخصي 30,000 بدلاً من 20,000 جنيه</label>
+</div>
+<div class="gdrop" id="calculators__gdrop">
+<div><span class="gdt">اسحب ملف Excel (‎.xlsx / .xls / .csv‎) هنا، أو </span>ارفع ملف الشيت من زر الرفع.</div>
+<div class="gbtns" style="justify-content:center;margin-top:10px">
+<button type="button" class="gb pri" id="calculators__gup">📤 رفع ملف Excel</button>
+<button type="button" class="gb" id="calculators__gtpl">⬇ تحميل نموذج Excel</button>
+</div>
+<input type="file" id="calculators__gfile" accept=".xlsx,.xls,.csv" hidden>
+<p class="hint">الأعمدة: الاسم، الكود (اختياري)، الأجر الشامل (أو الصافي المطلوب في الحساب العكسي)، ثم اختيارياً: الموقف التأميني، الأجر التأميني، أيام العمل، ذو إعاقة (نعم/لا). ما يُكتب في عمود اختياري يتغلب على الإعداد العام لهذا العامل فقط.</p>
+</div>
+<div class="gmsg" id="calculators__gmsg" role="status"></div>
+<div class="gstats" id="calculators__gstats"></div>
+<div class="gtw"><table class="gt"><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th><th>ملاحظات</th></tr></thead><tbody id="calculators__gtb"></tbody></table></div>
+<div class="gbtns" style="margin-top:12px">
+<button type="button" class="gb pri" id="calculators__gpdf">🖨 طباعة / حفظ PDF</button>
+<button type="button" class="gb" id="calculators__gxls">📊 تصدير Excel</button>
+<button type="button" class="gb dng" id="calculators__gclr">🗑 مسح الجدول</button>
+</div>
+<p class="note">يستخدم الحساب الجماعي نفس معادلات الحساب الفردي تماماً (التأمينات والتأمين الصحي الشامل وضريبة كسب العمل وصندوق الشهداء). للحصول على PDF اضغط «طباعة / حفظ PDF» ثم اختر «حفظ كـ PDF» (ورق A4 بالعرض). البيانات تُعالج داخل متصفحك ولا تُرسل لأي جهة.</p>
+</div>
 </section>
 
 <section class="card" role="tabpanel" id="calculators__p1" aria-labelledby="calculators__t1" hidden>
 <div class="f">
-<label>سنوات الخدمة<input id="calculators__yrs" type="number" inputmode="decimal" min="0" value="3"></label>
-<label>السن<input id="calculators__age" type="number" inputmode="numeric" min="16" value="30"></label>
-<label>أشهر العمل في السنة الحالية<input id="calculators__mon" type="number" inputmode="decimal" min="0" max="12" value="12"></label>
-<label>أيام الإجازة المأخوذة<input id="calculators__taken" type="number" inputmode="decimal" min="0" value="5"></label>
+<label>سنوات الخدمة<input id="calculators__yrs" type="number" inputmode="decimal" min="0" placeholder="0"></label>
+<label>السن<input id="calculators__age" type="number" inputmode="numeric" min="16" placeholder="0"></label>
+<label>أشهر العمل في السنة الحالية<input id="calculators__mon" type="number" inputmode="decimal" min="0" max="12" placeholder="0"></label>
+<label>أيام الإجازة المأخوذة<input id="calculators__taken" type="number" inputmode="decimal" min="0" placeholder="0"></label>
 <label>الفئة<select id="calculators__cat"><option value="0">عامل عادي</option><option value="45">ذو إعاقة أو قزم (45 يوماً)</option></select></label>
 <label>طبيعة العمل<select id="calculators__haz"><option value="0">عادية</option><option value="1">أعمال خطرة أو مناطق نائية (+7 أيام)</option></select></label>
 </div>
@@ -323,8 +419,8 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 
 <section class="card" role="tabpanel" id="calculators__p2" aria-labelledby="calculators__t2" hidden>
 <div class="f">
-<label>الأجر الشهري (جنيه)<input id="calculators__ow" type="number" inputmode="decimal" min="0" value="12000"></label>
-<label>عدد ساعات العمل الإضافي<input id="calculators__oh" type="number" inputmode="decimal" min="0" value="10"></label>
+<label>الأجر الشهري (جنيه)<input id="calculators__ow" type="number" inputmode="decimal" min="0" placeholder="0"></label>
+<label>عدد ساعات العمل الإضافي<input id="calculators__oh" type="number" inputmode="decimal" min="0" placeholder="0"></label>
 <label>وقت العمل الإضافي
 <select id="calculators__ot"><option value="35">نهاري (+35%)</option><option value="70">ليلي (+70%)</option><option value="100">يوم الراحة (+100%)</option></select></label>
 </div>
@@ -337,7 +433,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 </div></div>
 <p class="note">أجر الساعة = الأجر الشهري ÷ 30 يوماً ÷ 8 ساعات. حسب المادة 121 من القانون 14 لسنة 2025: لا يقل أجر الساعة الإضافية عن الأجر مضافاً إليه 35% نهاراً و70% ليلاً، وفي يوم الراحة يستحق العامل مثل أجره عن اليوم مع يوم راحة بديل. وقد يتفق العقد على نسب أعلى.</p>
 </section>
-</div></main>
+<div id="calculators__pp" aria-hidden="true"></div></div></main>
 
 
 </section>
@@ -550,30 +646,33 @@ function F(b){
   if(b>55000)return 1500+(b-55000)*0.15;
   if(b>40000)return (b-40000)*0.1;
   return 0}
-function compute(g){
-  var si=$('st').selectedIndex,s0=ST[si]||ST[1],first=si===FIRST,y27=$('yr').selectedIndex===1;
+function readO(){return{si:$('st').selectedIndex,y27:$('yr').selectedIndex===1,days:parseFloat($('days').value),ex30:$('ex30').checked,ins:n('ins'),mf:$('mf').checked,dis:$('dis').checked}}
+function compute(g,o){
+  o=o||readO();
+  var si=o.si,s0=ST[si]||ST[1],first=si===FIRST,y27=o.y27;
   var LIM=y27?[3200,19300]:[2700,16700];
   var eA=s0.e.slice(),rA=s0.r.slice();
   if(y27){if(si===8)eA[0]+=.01;else{if(eA[0]>0)eA[0]+=.005;if(rA[0]>0)rA[0]+=.005}}
   var s={e:eA,r:rA,eu:s0.eu,ru:s0.ru};
-  var d=first?Math.min(Math.max(Math.floor(parseFloat($('days').value)||0),0),30):30;
+  var d=first?Math.min(Math.max(Math.floor(o.days||0),0),30):30;
   var M=first?g*d/30:g;
-  var x30=$('ex30').checked,eR=sum(s.e),rR=sum(s.r),used=(eR+rR)>0;
-  var iw=x30?g/1.3:(n('ins')||g);
+  var x30=o.ex30,eR=sum(s.e),rR=sum(s.r),used=(eR+rR)>0;
+  var iw=x30?g/1.3:(o.ins||g);
   var base=(M>0&&used)?Math.min(Math.max(iw,LIM[0]),LIM[1]):0;
-  var mfv=$('mf').checked?M*0.0005:0;
+  var mfv=o.mf?M*0.0005:0;
   var ei=base*eR,er=base*rR,eu=M*s.eu,ru=M*s.ru;
-  var ex=$('dis').checked?30000:20000;
+  var ex=o.dis?30000:20000;
   var tb=0,tax=0;
   if(d>0){tb=Math.max(0,Math.trunc(((M-ei-eu)*360/d-ex)/10)*10);tax=Math.round(F(tb)/360*d*100)/100}
   return {M:M,base:base,ei:ei,eu:eu,er:er,ru:ru,tb:tb,tax:tax,mfv:mfv,net:M-ei-eu-tax-mfv,eR:eR,rR:rR,s:s,first:first,d:d}
 }
-function solve(T){
+function solve(T,o){
+  o=o||readO();
   if(T<=0)return 0;var lo=0,hi=T*2+1000,k=0;
-  while(compute(hi).net<T&&k++<40)hi*=2;
-  for(var i=0;i<90;i++){var mid=(lo+hi)/2;if(compute(mid).net<T)lo=mid;else hi=mid}
+  while(compute(hi,o).net<T&&k++<40)hi*=2;
+  for(var i=0;i<90;i++){var mid=(lo+hi)/2;if(compute(mid,o).net<T)lo=mid;else hi=mid}
   var gr=Math.round(hi*100)/100,gc=Math.ceil(gr);
-  return Math.abs(compute(gc).net-T)<=0.05?gc:gr}
+  return Math.abs(compute(gc,o).net-T)<=0.05?gc:gr}
 function pay(){
   var si=$('st').selectedIndex,rev=mode===1;
   $('gL').hidden=rev;$('nL').hidden=!rev;$('dL').hidden=si!==FIRST;$('ins').disabled=$('ex30').checked;
@@ -622,6 +721,7 @@ document.querySelectorAll('.tab').forEach(function(b,i){
     document.querySelectorAll('.tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i?'true':'false');$('p'+j).hidden=j!==i});
   });
 });
+window.__payCalc={compute:compute,solve:solve,FIRST:FIRST};
 pay();leave();ot();
 
 })();
@@ -902,8 +1002,8 @@ function sortRows(){state.rows=state.rows.filter(function(r){return !isBlank(r)}
 function sortedRows(){return state.rows.filter(function(r){return !isBlank(r)}).slice().sort(cmp)}
 
 /* ---------- حفظ محلي ---------- */
-var svT;function save(){clearTimeout(svT);svT=setTimeout(function(){try{localStorage.setItem(LS,JSON.stringify({co:state.co,cfg:state.cfg,rows:state.rows,iqp:state.iqp}))}catch(e){}},400)}
-function load(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){state.co=d.co||{};state.cfg=Object.assign(state.cfg,d.cfg||{});state.rows=Array.isArray(d.rows)?d.rows:[];state.iqp=d.iqp===undefined?true:!!d.iqp}}catch(e){}}
+function save(){}
+function load(){try{localStorage.removeItem(LS)}catch(e){}}
 
 /* ---------- رسائل ---------- */
 var mT;function say(t,k){var m=$('#f2-msg');m.className='msg on '+(k||'inf');m.textContent=t;clearTimeout(mT);if(k!=='err')mT=setTimeout(function(){m.className='msg'},9000)}
@@ -916,7 +1016,7 @@ function coErr(){
   if(no&&(!/^\d+$/.test(no)||no.length>9))e.push('رقم المنشأة يجب أن يكون أرقاماً فقط وحتى 9 أرقام');
   return e;
 }
-function showCoErr(){var e=coErr(),m=$('#f2-co-msg');m.className='hint'+(e.length?' bad':'');m.textContent=e.length?e.join(' • '):'بيانات المنشأة والإقرار تُحفظ على جهازك فقط (داخل المتصفح) ولا تُرسل لأي جهة.'}
+function showCoErr(){var e=coErr(),m=$('#f2-co-msg');m.className='hint'+(e.length?' bad':'');m.textContent=e.length?e.join(' • '):'البيانات تُعالج داخل متصفحك فقط ولا تُحفظ ولا تُرسل لأي جهة، وتُمسح عند تحديث الصفحة.'}
 function buildCo(){
   var h='';CO.forEach(function(f){var k=f[0],t=f[2];h+='<label>'+esc(f[1])+'<input '+(t==='date'?'type="date"':'type="text"')+(t==='num'?' inputmode="numeric" maxlength="'+f[3]+'"':'')+' data-co="'+k+'" autocomplete="off"></label>'});
   $('#f2-co').innerHTML=h;
@@ -1122,7 +1222,7 @@ function renderPreview(){
 }
 function fit(){
   var w=$('#f2-stage-w'),st=$('#f2-stage');if(!w||!st||!w.clientWidth)return;
-  var z=Math.min(1,(w.clientWidth-24)/1065);st.style.zoom=z;
+  var z=Math.max(.55,Math.min(1,(w.clientWidth-24)/1065));st.style.zoom=z;
 }
 
 /* ---------- طباعة ---------- */
@@ -1184,6 +1284,203 @@ function init(){
 }
 init();
 window.__f2={parseDate:parseDate,nidCheck:nidCheck,rowsFromAoa:rowsFromAoa,validateRow:validateRow,state:state,paginate:paginate,cents:cents,mapHeader:mapHeader};
+})();
+
+</script>
+<script>
+(function(){
+var ROOT=document.getElementById('v-calculators');if(!ROOT)return;
+var P='calculators__';
+function $(i){return document.getElementById(P+i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var MAXR=2000,mode=0,rows=[],res=[];
+
+/* ---------- أدوات ---------- */
+function ad2en(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
+function pnum(v){if(typeof v==='number')return isFinite(v)?v:NaN;var s=ad2en(v).replace(/[,،\s]/g,'').replace(/[^\d.\-]/g,'');if(s===''||s==='.'||s==='-')return NaN;var n=Number(s);return isFinite(n)?n:NaN}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function key(s){return norm(s).replace(/[^\u0621-\u064Aa-z0-9]/g,'')}
+function r2(x){return Math.round(x*100)/100}
+function f2(x){return r2(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var mT;function say(t,k){var m=$('gmsg');m.className='gmsg on '+(k||'inf');m.textContent=t;clearTimeout(mT);if(k!=='err')mT=setTimeout(function(){m.className='gmsg'},9000)}
+
+/* ---------- تهيئة الواجهة ---------- */
+var st=$('st'),gst=$('gst');
+[].forEach.call(st.options,function(o,i){var x=document.createElement('option');x.textContent=o.textContent;x.value=i;gst.appendChild(x)});
+gst.selectedIndex=st.selectedIndex>=0?st.selectedIndex:1;
+function setScope(i){ROOT.classList.toggle('gwide',i===1);$('ind').hidden=i===1;$('grp').hidden=i===0;$('sc0').setAttribute('aria-pressed',String(i===0));$('sc1').setAttribute('aria-pressed',String(i===1))}
+$('sc0').addEventListener('click',function(){setScope(0)});$('sc1').addEventListener('click',function(){setScope(1)});
+[0,1].forEach(function(i){$('gm'+i).addEventListener('click',function(){mode=i;$('gm0').setAttribute('aria-pressed',String(i===0));$('gm1').setAttribute('aria-pressed',String(i===1));calcAll()})});
+['gyr','gst','gdays','gex30','gmf','gdis'].forEach(function(i){$(i).addEventListener('input',calcAll);$(i).addEventListener('change',calcAll)});
+
+/* ---------- الاستيراد ---------- */
+function loadX(cb){
+  if(window.XLSX)return cb();
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  s.onload=function(){cb()};s.onerror=function(){say('تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت ثم أعد المحاولة.','err')};
+  document.head.appendChild(s);
+}
+function mapHeader(row){
+  var m={};
+  (row||[]).forEach(function(c,i){
+    var h=norm(c);if(!h)return;var k=null;
+    if(/موقف|حاله|status/.test(h))k='st';
+    else if(/ايام|days/.test(h))k='days';
+    else if(/اعاقه|معاق|disab/.test(h))k='dis';
+    else if(/(اجر|راتب).*تامين|تامين.*(اجر|راتب)|insur/.test(h))k='ins';
+    else if(/شامل|اجمالي|gross/.test(h))k='gross';
+    else if(/صافي|net/.test(h))k='net';
+    else if(/اسم|name|موظف|عامل/.test(h))k='name';
+    else if(/كود|رقم|code|id|قومي/.test(h))k='code';
+    else if(/مبلغ|راتب|اجر|salary|amount/.test(h))k='amt';
+    if(k&&m[k]===undefined)m[k]=i;
+  });
+  return m;
+}
+function cs(v){if(v==null)return '';if(typeof v==='number')return String(v);return String(v).trim()}
+function findSt(txt){
+  var k=key(txt);if(!k)return null;var best=null;
+  for(var i=0;i<st.options.length;i++){var ok=key(st.options[i].textContent);if(ok===k)return i;if(best===null&&ok.indexOf(k)===0&&k.length>=4)best=i}
+  return best;
+}
+function boolOf(v){var s=norm(v);if(!s)return null;if(/^(نعم|yes|y|1|true|صح|ذو|معاق)/.test(s))return true;if(/^(لا|no|n|0|false|خطا)/.test(s))return false;return null}
+function rowsFromAoa(aoa){
+  var map=null,start=0;
+  for(var i=0;i<Math.min(aoa.length,15);i++){var m=mapHeader(aoa[i]);if(Object.keys(m).length>=2&&(m.name!==undefined||m.gross!==undefined||m.net!==undefined||m.amt!==undefined)){map=m;start=i+1;break}}
+  var fallback=false;
+  if(!map){map={name:0,code:1,gross:2,st:3,ins:4,days:5,dis:6};start=0;fallback=true}
+  var col=mode===1?(map.net!==undefined?'net':(map.amt!==undefined?'amt':'gross')):(map.gross!==undefined?'gross':(map.amt!==undefined?'amt':'net'));
+  var out=[],note='';
+  if(map[col]===undefined){col=mode===1?'gross':'net'}
+  if(!fallback&&((mode===1&&col!=='net'&&col!=='amt')||(mode===0&&col!=='gross'&&col!=='amt')))note='لم يوجد عمود «'+(mode===1?'الصافي المطلوب':'الأجر الشامل')+'»، استُخدم عمود «'+(col==='net'?'الصافي':'الأجر الشامل')+'» بدلاً منه. راجع الاتجاه المختار.';
+  for(var r=start;r<aoa.length;r++){
+    var a=aoa[r]||[];function g(k){return map[k]===undefined?'':a[map[k]]}
+    var nm=cs(g('name')),amtRaw=a[map[col]];
+    if(/اجمالي|مجموع/.test(norm(nm)))continue;
+    if(!nm&&cs(amtRaw)==='')continue;
+    var row={name:nm,code:cs(g('code')),amt:pnum(amtRaw),si:null,ins:0,days:null,dis:null,warn:[]};
+    var s=cs(g('st'));if(s){var si=findSt(s);if(si===null)row.warn.push('الموقف التأميني «'+s+'» غير معروف، استُخدم الافتراضي');else row.si=si}
+    var iv=pnum(g('ins'));if(!isNaN(iv)&&iv>0)row.ins=iv;
+    var dv=pnum(g('days'));if(!isNaN(dv))row.days=dv;
+    row.dis=boolOf(cs(g('dis')));
+    out.push(row);
+  }
+  return{rows:out,note:note};
+}
+function handleFile(f){
+  if(!f)return;
+  if(f.size>15*1024*1024){say('الملف كبير جداً (الحد 15 ميجابايت).','err');return}
+  loadX(function(){
+    var fr=new FileReader();
+    fr.onerror=function(){say('تعذر قراءة الملف.','err')};
+    fr.onload=function(){
+      try{
+        var wb=XLSX.read(fr.result,{type:'array'}),aoa=[];
+        for(var i=0;i<wb.SheetNames.length;i++){var a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]],{header:1,raw:true,defval:''});if(a.length>1){aoa=a;break}}
+        var o=rowsFromAoa(aoa);
+        if(!o.rows.length){say('لم يتم العثور على بيانات عاملين. حمّل النموذج واتبع أعمدته.','err');return}
+        if(o.rows.length>MAXR){say('عدد العاملين أكبر من '+MAXR+'. قسّم الملف.','err');return}
+        rows=o.rows;calcAll();
+        var bad=res.filter(function(x){return x.err}).length;
+        say('تم حساب '+(rows.length-bad)+' عامل'+(bad?' وتعذر حساب '+bad+' (مبلغ غير صالح)':'')+'.'+(o.note?' '+o.note:''),bad||o.note?'inf':'ok');
+      }catch(e){say('تعذر فتح الملف. تأكد أنه Excel أو CSV سليم.','err')}
+    };
+    fr.readAsArrayBuffer(f);
+  });
+}
+$('gup').addEventListener('click',function(){$('gfile').click()});
+$('gfile').addEventListener('change',function(e){handleFile(e.target.files[0]);e.target.value=''});
+var dz=$('gdrop');
+['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('on')})});
+['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('on')})});
+dz.addEventListener('drop',function(e){handleFile(e.dataTransfer&&e.dataTransfer.files[0])});
+$('gtpl').addEventListener('click',function(){
+  loadX(function(){
+    var ws=XLSX.utils.aoa_to_sheet([['الاسم','الكود','الأجر الشامل','الصافي المطلوب','الموقف التأميني','الأجر التأميني','أيام العمل','ذو إعاقة']]);
+    ws['!cols']=[{wch:30},{wch:12},{wch:14},{wch:16},{wch:26},{wch:14},{wch:12},{wch:12}];
+    var h=XLSX.utils.aoa_to_sheet([['تعليمات'],['1) اكتب كل عامل في صف مستقل تحت العناوين.'],['2) في اتجاه «من الإجمالي إلى الصافي» املأ عمود «الأجر الشامل»، وفي اتجاه «من الصافي إلى الإجمالي» املأ عمود «الصافي المطلوب».'],['3) أعمدة الموقف التأميني والأجر التأميني وأيام العمل وذو إعاقة اختيارية؛ إذا تُركت فارغة تُستخدم الإعدادات العامة في الموقع.'],['4) أسماء المواقف التأمينية المقبولة: '+[].map.call(st.options,function(o){return o.textContent}).join(' / ')],['5) ذو إعاقة: اكتب نعم أو لا.']]);
+    h['!cols']=[{wch:110}];
+    var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+    XLSX.utils.book_append_sheet(wb,ws,'العاملون');XLSX.utils.book_append_sheet(wb,h,'تعليمات');
+    XLSX.writeFile(wb,'نموذج-حساب-الرواتب-الجماعي.xlsx');
+  });
+});
+
+/* ---------- الحساب ---------- */
+function calcAll(){
+  var C=window.__payCalc;if(!C)return;
+  var y27=$('gyr').selectedIndex===1,defSi=$('gst').selectedIndex,defDays=parseFloat($('gdays').value)||0,ex30=$('gex30').checked,mf=$('gmf').checked,gd=$('gdis').checked;
+  res=rows.map(function(r,i){
+    var o={si:r.si!=null?r.si:defSi,y27:y27,days:r.days!=null?r.days:defDays,ex30:ex30,ins:r.ins||0,mf:mf,dis:r.dis!=null?r.dis:gd};
+    var out={i:i,name:r.name,code:r.code,st:st.options[o.si].textContent,warn:r.warn.slice()};
+    if(!(r.amt>0)){out.err='المبلغ غير صالح أو فارغ';return out}
+    var g=mode===1?C.solve(r.amt,o):r.amt,c=C.compute(g,o);
+    if(mode===1&&Math.abs(c.net-r.amt)>1)out.warn.push('لا يوجد أجر شامل يعطي هذا الصافي بالضبط، أقرب صافي '+f2(c.net));
+    if(o.si===C.FIRST&&c.d===0)out.warn.push('أدخل عدد أيام العمل');
+    out.g=g;out.base=c.base;out.ei=c.ei;out.eu=c.eu;out.tb=c.tb;out.tax=c.tax;out.mfv=c.mfv;out.ded=c.ei+c.eu+c.tax+c.mfv;out.net=c.net;out.emp=c.er+c.ru;
+    return out;
+  });
+  render();
+}
+function tot(){var t={n:0,g:0,ded:0,net:0,emp:0};res.forEach(function(x){if(x.err)return;t.n++;t.g+=x.g;t.ded+=x.ded;t.net+=x.net;t.emp+=x.emp});return t}
+function render(){
+  var tb=$('gtb');
+  if(!res.length){tb.innerHTML='<tr><td colspan="15" style="padding:24px;color:var(--mute)">لا توجد بيانات بعد. ارفع ملف Excel لحساب مجموعة من العاملين.</td></tr>';$('gstats').innerHTML='';return}
+  var h='';
+  res.forEach(function(x,i){
+    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td class="er" colspan="11">'+esc(x.err)+'</td></tr>';return}
+    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td class="nn">'+f2(x.net)+'</td><td>'+f2(x.emp)+'</td><td class="nt">'+esc(x.warn.join(' • '))+'</td></tr>';
+  });
+  var t=sums();
+  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td><td></td></tr>';
+  tb.innerHTML=h;
+  $('gstats').innerHTML='<div><small>عدد العاملين</small><b>'+t.n+'</b></div><div><small>إجمالي الأجور الشاملة</small><b>'+f2(t.g)+'</b></div><div><small>إجمالي الاستقطاعات</small><b>'+f2(t.ded)+'</b></div><div><small>إجمالي الصافي</small><b>'+f2(t.net)+'</b></div><div><small>إجمالي حصة صاحب العمل</small><b>'+f2(t.emp)+'</b></div>';
+}
+function sums(){var t={n:0,g:0,base:0,ei:0,eu:0,tax:0,mfv:0,ded:0,net:0,emp:0};res.forEach(function(x){if(x.err)return;t.n++;['g','base','ei','eu','tax','mfv','ded','net','emp'].forEach(function(k){t[k]+=x[k]})});return t}
+
+/* ---------- التصدير ---------- */
+function modeLabel(){return mode===1?'من الصافي إلى الإجمالي':'من الإجمالي إلى الصافي'}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function settingsText(){
+  var a=['الاتجاه: '+modeLabel(),'السنة: '+$('gyr').value,'الموقف الافتراضي: '+$('gst').options[$('gst').selectedIndex].textContent];
+  if($('gex30').checked)a.push('إعفاء 30% مفعّل');a.push($('gmf').checked?'صندوق الشهداء مفعّل':'صندوق الشهداء غير مفعّل');if($('gdis').checked)a.push('الإعفاء الشخصي لذوي الإعاقة');
+  return a.join(' | ');
+}
+$('gxls').addEventListener('click',function(){
+  if(!res.length){say('لا توجد بيانات لتصديرها.','err');return}
+  loadX(function(){
+    var aoa=[['#','الاسم','الكود','الموقف التأميني','الأجر الشامل','الأجر التأميني المحتسب','تأمينات الموظف','تأمين صحي شامل (موظف)','الوعاء الضريبي السنوي','ضريبة كسب العمل','صندوق دعم الشهداء','إجمالي الاستقطاعات','الصافي','حصة صاحب العمل','ملاحظات']];
+    res.forEach(function(x,i){
+      if(x.err){aoa.push([i+1,x.name,x.code,x.st,'','','','','','','','','','',x.err]);return}
+      aoa.push([i+1,x.name,x.code,x.st,r2(x.g),r2(x.base),r2(x.ei),r2(x.eu),Math.round(x.tb),r2(x.tax),r2(x.mfv),r2(x.ded),r2(x.net),r2(x.emp),x.warn.join(' • ')]);
+    });
+    var t=sums();aoa.push(['','الإجمالي ('+t.n+' عامل)','','',r2(t.g),r2(t.base),r2(t.ei),r2(t.eu),'',r2(t.tax),r2(t.mfv),r2(t.ded),r2(t.net),r2(t.emp),'']);
+    var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:24},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:16},{wch:14},{wch:14},{wch:40}];
+    var info=XLSX.utils.aoa_to_sheet([['الإعداد','القيمة'],['اتجاه الحساب',modeLabel()],['سنة الحساب',$('gyr').value],['الموقف التأميني الافتراضي',$('gst').options[$('gst').selectedIndex].textContent],['إعفاء 30%',$('gex30').checked?'نعم':'لا'],['صندوق دعم الشهداء',$('gmf').checked?'نعم':'لا'],['ذوو إعاقة (للجميع)',$('gdis').checked?'نعم':'لا'],['تاريخ الإنشاء',today()],['ملحوظة','حساب تقديري يعتمد على المعادلات المعلنة في الموقع']]);
+    info['!cols']=[{wch:28},{wch:44}];
+    var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+    XLSX.utils.book_append_sheet(wb,ws,'حساب الرواتب');XLSX.utils.book_append_sheet(wb,info,'الإعدادات');
+    XLSX.writeFile(wb,'حساب-الرواتب-جماعي-'+today()+'.xlsx');
+  });
+});
+function cleanup(){document.body.classList.remove('ppay');var s=document.getElementById('ppay-pg');if(s)s.remove();var p=$('pp');if(p)p.innerHTML=''}
+$('gpdf').addEventListener('click',function(){
+  if(!res.length){say('لا توجد بيانات للطباعة.','err');return}
+  var t=sums(),h='<h2>كشف حساب الرواتب الجماعي</h2><div class="pm">'+esc(settingsText())+' | التاريخ: '+today()+'</div><table><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th></tr></thead><tbody>';
+  res.forEach(function(x,i){
+    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td colspan="10">'+esc(x.err)+'</td></tr>';return}
+    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td><b>'+f2(x.net)+'</b></td><td>'+f2(x.emp)+'</td></tr>';
+  });
+  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td></tr></tbody></table><div class="fn">حساب تقديري، وقد تختلف طريقة احتساب جهة العمل.</div>';
+  $('pp').innerHTML=h;
+  var s=document.createElement('style');s.id='ppay-pg';s.textContent='@page{size:A4 landscape;margin:8mm}';document.head.appendChild(s);
+  document.body.classList.add('ppay');
+  setTimeout(function(){try{window.print()}finally{setTimeout(cleanup,1500)}},80);
+});
+window.addEventListener('afterprint',cleanup);
+$('gclr').addEventListener('click',function(){if(!rows.length)return;if(confirm('مسح جدول العاملين الحالي؟')){rows=[];res=[];render();say('تم المسح.','ok')}});
+render();
+window.__payBulk={rowsFromAoa:rowsFromAoa,setRows:function(r){rows=r;calcAll()},res:function(){return res},setMode:function(m){mode=m}};
 })();
 
 </script>
