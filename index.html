@@ -233,6 +233,14 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-calculators table.gt tr.tot td[colspan]{position:static;box-shadow:none}
 @media (hover:none){#v-calculators .gdt{display:none}}
 @media (max-width:640px){#v-calculators .gstats{grid-template-columns:1fr 1fr}#v-calculators .gstats b{font-size:15px}#v-calculators .gbtns .gb{flex:1 1 44%}}
+
+#v-calculators table.gt{min-width:1550px}
+#v-calculators table.gt td.tfk{white-space:normal;min-width:270px;text-align:right;font-size:12px;line-height:1.6}
+#calculators__tfkw{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:#EAF0FF;font-size:14px;line-height:1.9}
+#calculators__tfkw b{color:#C9A24B;font-weight:500}
+#calculators__tfkw button{font:inherit;font-size:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:1px 10px;cursor:pointer;margin-inline-start:6px}
+#calculators__tfkw button:hover{border-color:#C9A24B}
+@media print{#calculators__pp td.tfk{text-align:right;font-size:8.5px}}
 </style>
 <style id="site-polish">
 @media(min-width:900px){.qa{grid-template-columns:repeat(5,1fr)}}
@@ -350,6 +358,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 <div class="res" aria-live="polite">
 <div style="color:#C9D3EA;font-size:14px" id="calculators__bigL">صافي الراتب الشهري</div>
 <div class="big" id="calculators__net">—</div>
+<div id="calculators__tfkw" hidden><b>تفقيط الصافي:</b> <span id="calculators__tfk"></span> <button type="button" id="calculators__tfkc">نسخ</button></div>
 <div style="margin-top:10px">
 <div class="row"><span>الأجر الشامل</span><span id="calculators__rGross">—</span></div>
 <div class="row" id="calculators__rowM" hidden><span id="calculators__lM">راتب الشهر حسب الأيام</span><span id="calculators__rMonth">—</span></div>
@@ -388,7 +397,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 </div>
 <div class="gmsg" id="calculators__gmsg" role="status"></div>
 <div class="gstats" id="calculators__gstats"></div>
-<div class="gtw"><table class="gt"><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th><th>ملاحظات</th></tr></thead><tbody id="calculators__gtb"></tbody></table></div>
+<div class="gtw"><table class="gt"><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th><th>صافي الراتب تفقيطاً</th><th>ملاحظات</th></tr></thead><tbody id="calculators__gtb"></tbody></table></div>
 <div class="gbtns" style="margin-top:12px">
 <button type="button" class="gb pri" id="calculators__gpdf">🖨 طباعة / حفظ PDF</button>
 <button type="button" class="gb" id="calculators__gxls">📊 تصدير Excel</button>
@@ -690,6 +699,7 @@ function pay(){
   if(rev&&T>0&&Math.abs(c.net-T)>1)w='لا يوجد أجر شامل يعطي هذا الصافي بالضبط (قفزة في شرائح الضريبة). أقرب صافي ممكن: '+m2(c.net);
   if(c.first&&c.d===0)w='أدخل عدد أيام العمل الفعلية.';
   $('warn').textContent=w;
+  if(window.__payTafkeet)window.__payTafkeet(c.net);
   function rows(a,b){return a.filter(function(x){return x[1]>0}).map(function(x){return '<tr><td>'+x[0]+'</td><td>'+pct(x[1])+'</td><td>'+m2(b*x[1])+'</td></tr>'}).join('')}
   var E=[['شيخوخة وعجز ووفاة',s.e[0]],['المكافأة',s.e[1]],['تأمين صحي',s.e[2]]];
   var P=[['شيخوخة وعجز ووفاة',s.r[0]],['المكافأة',s.r[1]],['إصابة عمل',s.r[2]],['بطالة',s.r[3]],['تأمين صحي',s.r[4]]];
@@ -1289,6 +1299,68 @@ window.__f2={parseDate:parseDate,nidCheck:nidCheck,rowsFromAoa:rowsFromAoa,valid
 </script>
 <script>
 (function(){
+var ONES=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+var TEENS=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var HUND=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+var SC=[null,['ألف','ألفان','آلاف','ألفاً'],['مليون','مليونان','ملايين','مليوناً'],['مليار','ملياران','مليارات','ملياراً']];
+function g3(n){
+  var h=Math.floor(n/100),r=n%100,p=[];
+  if(h)p.push(HUND[h]);
+  if(r){if(r<10)p.push(ONES[r]);else if(r<20)p.push(TEENS[r-10]);else{var u=r%10,t=Math.floor(r/10);p.push(u?ONES[u]+' و'+TENS[t]:TENS[t])}}
+  return p.join(' و');
+}
+function scaled(v,k,fin){
+  var w=SC[k],r=v%100,h=Math.floor(v/100);
+  if(v===1)return w[0];
+  if(v===2)return w[1];
+  if(r===1||r===2){return HUND[h]+' و'+(r===1?w[0]:w[1])}
+  if(r>=3&&r<=10)return g3(v)+' '+w[2];
+  if(r>=11)return g3(v)+' '+(fin?w[0]:w[3]);
+  return (v===200?'مائتا':g3(v))+' '+w[0];
+}
+function tafkeet(n){
+  n=Number(n);if(!isFinite(n)||n<=0||n>=1e12)return '';
+  var cents=Math.round(n*100);if(cents<=0)return '';
+  var P=Math.floor(cents/100),Q=cents%100,parts=[],out='';
+  if(P>0){
+    var gs=[P%1000,Math.floor(P/1000)%1000,Math.floor(P/1e6)%1000,Math.floor(P/1e9)%1000];
+    for(var k=3;k>=1;k--)if(gs[k]){var fin=true;for(var j=k-1;j>=0;j--)if(gs[j])fin=false;parts.push(scaled(gs[k],k,fin))}
+    if(gs[0])parts.push(gs[0]===200?'مائتا':g3(gs[0]));
+    var r=P%100,noun;
+    if(P===1)out='جنيه مصري واحد';
+    else if(P===2)out='جنيهان مصريان';
+    else{
+      noun=(r>=3&&r<=10)?'جنيهات مصرية':(r>=11?'جنيهاً مصرياً':'جنيه مصري');
+      out=parts.join(' و')+' '+noun;
+    }
+  }
+  if(Q>0){
+    var q=Q===1?'قرش واحد':Q===2?'قرشان':(Q<=10?g3(Q)+' قروش':g3(Q)+' قرشاً');
+    out=out?out+' و'+q:q;
+  }
+  return 'فقط '+out+' لا غير';
+}
+window.__tafkeet=tafkeet;
+/* الحساب الفردي */
+function el(i){return document.getElementById('calculators__'+i)}
+window.__payTafkeet=function(net){
+  var w=el('tfkw');if(!w)return;
+  var t=tafkeet(Math.round(net*100)/100);
+  w.hidden=!t;el('tfk').textContent=t;
+};
+var b=el('tfkc');
+if(b)b.addEventListener('click',function(){
+  var t=el('tfk').textContent;if(!t)return;
+  var done=function(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ'},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+});
+})();
+
+</script>
+<script>
+(function(){
 var ROOT=document.getElementById('v-calculators');if(!ROOT)return;
 var P='calculators__';
 function $(i){return document.getElementById(P+i)}
@@ -1417,7 +1489,7 @@ function calcAll(){
     var g=mode===1?C.solve(r.amt,o):r.amt,c=C.compute(g,o);
     if(mode===1&&Math.abs(c.net-r.amt)>1)out.warn.push('لا يوجد أجر شامل يعطي هذا الصافي بالضبط، أقرب صافي '+f2(c.net));
     if(o.si===C.FIRST&&c.d===0)out.warn.push('أدخل عدد أيام العمل');
-    out.g=g;out.base=c.base;out.ei=c.ei;out.eu=c.eu;out.tb=c.tb;out.tax=c.tax;out.mfv=c.mfv;out.ded=c.ei+c.eu+c.tax+c.mfv;out.net=c.net;out.emp=c.er+c.ru;
+    out.g=g;out.base=c.base;out.ei=c.ei;out.eu=c.eu;out.tb=c.tb;out.tax=c.tax;out.mfv=c.mfv;out.ded=c.ei+c.eu+c.tax+c.mfv;out.net=c.net;out.emp=c.er+c.ru;out.tf=window.__tafkeet?window.__tafkeet(r2(c.net)):'';
     return out;
   });
   render();
@@ -1425,14 +1497,14 @@ function calcAll(){
 function tot(){var t={n:0,g:0,ded:0,net:0,emp:0};res.forEach(function(x){if(x.err)return;t.n++;t.g+=x.g;t.ded+=x.ded;t.net+=x.net;t.emp+=x.emp});return t}
 function render(){
   var tb=$('gtb');
-  if(!res.length){tb.innerHTML='<tr><td colspan="15" style="padding:24px;color:var(--mute)">لا توجد بيانات بعد. ارفع ملف Excel لحساب مجموعة من العاملين.</td></tr>';$('gstats').innerHTML='';return}
+  if(!res.length){tb.innerHTML='<tr><td colspan="16" style="padding:24px;color:var(--mute)">لا توجد بيانات بعد. ارفع ملف Excel لحساب مجموعة من العاملين.</td></tr>';$('gstats').innerHTML='';return}
   var h='';
   res.forEach(function(x,i){
-    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td class="er" colspan="11">'+esc(x.err)+'</td></tr>';return}
-    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td class="nn">'+f2(x.net)+'</td><td>'+f2(x.emp)+'</td><td class="nt">'+esc(x.warn.join(' • '))+'</td></tr>';
+    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td class="er" colspan="12">'+esc(x.err)+'</td></tr>';return}
+    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td class="nn">'+f2(x.net)+'</td><td>'+f2(x.emp)+'</td><td class="tfk">'+esc(x.tf)+'</td><td class="nt">'+esc(x.warn.join(' • '))+'</td></tr>';
   });
   var t=sums();
-  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td><td></td></tr>';
+  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td><td></td><td></td></tr>';
   tb.innerHTML=h;
   $('gstats').innerHTML='<div><small>عدد العاملين</small><b>'+t.n+'</b></div><div><small>إجمالي الأجور الشاملة</small><b>'+f2(t.g)+'</b></div><div><small>إجمالي الاستقطاعات</small><b>'+f2(t.ded)+'</b></div><div><small>إجمالي الصافي</small><b>'+f2(t.net)+'</b></div><div><small>إجمالي حصة صاحب العمل</small><b>'+f2(t.emp)+'</b></div>';
 }
@@ -1449,13 +1521,13 @@ function settingsText(){
 $('gxls').addEventListener('click',function(){
   if(!res.length){say('لا توجد بيانات لتصديرها.','err');return}
   loadX(function(){
-    var aoa=[['#','الاسم','الكود','الموقف التأميني','الأجر الشامل','الأجر التأميني المحتسب','تأمينات الموظف','تأمين صحي شامل (موظف)','الوعاء الضريبي السنوي','ضريبة كسب العمل','صندوق دعم الشهداء','إجمالي الاستقطاعات','الصافي','حصة صاحب العمل','ملاحظات']];
+    var aoa=[['#','الاسم','الكود','الموقف التأميني','الأجر الشامل','الأجر التأميني المحتسب','تأمينات الموظف','تأمين صحي شامل (موظف)','الوعاء الضريبي السنوي','ضريبة كسب العمل','صندوق دعم الشهداء','إجمالي الاستقطاعات','الصافي','حصة صاحب العمل','صافي الراتب تفقيطاً','ملاحظات']];
     res.forEach(function(x,i){
-      if(x.err){aoa.push([i+1,x.name,x.code,x.st,'','','','','','','','','','',x.err]);return}
-      aoa.push([i+1,x.name,x.code,x.st,r2(x.g),r2(x.base),r2(x.ei),r2(x.eu),Math.round(x.tb),r2(x.tax),r2(x.mfv),r2(x.ded),r2(x.net),r2(x.emp),x.warn.join(' • ')]);
+      if(x.err){aoa.push([i+1,x.name,x.code,x.st,'','','','','','','','','','','',x.err]);return}
+      aoa.push([i+1,x.name,x.code,x.st,r2(x.g),r2(x.base),r2(x.ei),r2(x.eu),Math.round(x.tb),r2(x.tax),r2(x.mfv),r2(x.ded),r2(x.net),r2(x.emp),x.tf,x.warn.join(' • ')]);
     });
-    var t=sums();aoa.push(['','الإجمالي ('+t.n+' عامل)','','',r2(t.g),r2(t.base),r2(t.ei),r2(t.eu),'',r2(t.tax),r2(t.mfv),r2(t.ded),r2(t.net),r2(t.emp),'']);
-    var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:24},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:16},{wch:14},{wch:14},{wch:40}];
+    var t=sums();aoa.push(['','الإجمالي ('+t.n+' عامل)','','',r2(t.g),r2(t.base),r2(t.ei),r2(t.eu),'',r2(t.tax),r2(t.mfv),r2(t.ded),r2(t.net),r2(t.emp),'','']);
+    var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:5},{wch:28},{wch:12},{wch:24},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14},{wch:16},{wch:14},{wch:14},{wch:52},{wch:40}];
     var info=XLSX.utils.aoa_to_sheet([['الإعداد','القيمة'],['اتجاه الحساب',modeLabel()],['سنة الحساب',$('gyr').value],['الموقف التأميني الافتراضي',$('gst').options[$('gst').selectedIndex].textContent],['إعفاء 30%',$('gex30').checked?'نعم':'لا'],['صندوق دعم الشهداء',$('gmf').checked?'نعم':'لا'],['ذوو إعاقة (للجميع)',$('gdis').checked?'نعم':'لا'],['تاريخ الإنشاء',today()],['ملحوظة','حساب تقديري يعتمد على المعادلات المعلنة في الموقع']]);
     info['!cols']=[{wch:28},{wch:44}];
     var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
@@ -1466,12 +1538,12 @@ $('gxls').addEventListener('click',function(){
 function cleanup(){document.body.classList.remove('ppay');var s=document.getElementById('ppay-pg');if(s)s.remove();var p=$('pp');if(p)p.innerHTML=''}
 $('gpdf').addEventListener('click',function(){
   if(!res.length){say('لا توجد بيانات للطباعة.','err');return}
-  var t=sums(),h='<h2>كشف حساب الرواتب الجماعي</h2><div class="pm">'+esc(settingsText())+' | التاريخ: '+today()+'</div><table><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th></tr></thead><tbody>';
+  var t=sums(),h='<h2>كشف حساب الرواتب الجماعي</h2><div class="pm">'+esc(settingsText())+' | التاريخ: '+today()+'</div><table><thead><tr><th>#</th><th>الاسم</th><th>الكود</th><th>الموقف</th><th>الأجر الشامل</th><th>الأجر التأميني</th><th>تأمينات الموظف</th><th>تأمين صحي شامل</th><th>الوعاء الضريبي</th><th>ضريبة كسب العمل</th><th>صندوق الشهداء</th><th>إجمالي الاستقطاعات</th><th>الصافي</th><th>حصة صاحب العمل</th><th>صافي الراتب تفقيطاً</th></tr></thead><tbody>';
   res.forEach(function(x,i){
-    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td colspan="10">'+esc(x.err)+'</td></tr>';return}
-    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td><b>'+f2(x.net)+'</b></td><td>'+f2(x.emp)+'</td></tr>';
+    if(x.err){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td colspan="11">'+esc(x.err)+'</td></tr>';return}
+    h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.code)+'</td><td>'+esc(x.st)+'</td><td>'+f2(x.g)+'</td><td>'+f2(x.base)+'</td><td>'+f2(x.ei)+'</td><td>'+f2(x.eu)+'</td><td>'+Math.round(x.tb).toLocaleString('en-US')+'</td><td>'+f2(x.tax)+'</td><td>'+f2(x.mfv)+'</td><td>'+f2(x.ded)+'</td><td><b>'+f2(x.net)+'</b></td><td>'+f2(x.emp)+'</td><td class="tfk">'+esc(x.tf)+'</td></tr>';
   });
-  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td></tr></tbody></table><div class="fn">حساب تقديري، وقد تختلف طريقة احتساب جهة العمل.</div>';
+  h+='<tr class="tot"><td colspan="4">الإجمالي ('+t.n+' عامل)</td><td>'+f2(t.g)+'</td><td>'+f2(t.base)+'</td><td>'+f2(t.ei)+'</td><td>'+f2(t.eu)+'</td><td>—</td><td>'+f2(t.tax)+'</td><td>'+f2(t.mfv)+'</td><td>'+f2(t.ded)+'</td><td>'+f2(t.net)+'</td><td>'+f2(t.emp)+'</td><td></td></tr></tbody></table><div class="fn">حساب تقديري، وقد تختلف طريقة احتساب جهة العمل.</div>';
   $('pp').innerHTML=h;
   var s=document.createElement('style');s.id='ppay-pg';s.textContent='@page{size:A4 landscape;margin:8mm}';document.head.appendChild(s);
   document.body.classList.add('ppay');
