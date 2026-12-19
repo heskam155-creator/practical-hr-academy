@@ -180,6 +180,96 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 #v-form2 .f2-page table.sm th{background:#EEE;font-size:14px}
 #v-form2 .f2-page .gd p{margin:0 0 10px}
 </style>
+<style id="ct-css">#v-contracts{--navy:#0B1F44;--gold:#C9A24B;--gold-d:#8A6A1F;--bg:#F4F6FB;--text:#0B1F44;--mute:#52607E;--line:#DDE3F0;--card:#FFFFFF;--field:#F4F6FB;--bad:#B42318;--badbg:#FEECEB;--warn:#9A6700;--warnbg:#FFF4D6;--ok:#067647;--okbg:#E3F6EC;color-scheme:light}
+@media (prefers-color-scheme:dark){#v-contracts{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--line:#223863;--card:#0F2552;--field:#081631;--gold-d:#C9A24B;--bad:#FF8B80;--badbg:#3A1A22;--warn:#F5C451;--warnbg:#3A3015;--ok:#6EE0A5;--okbg:#10382B;color-scheme:dark}}
+html[data-theme="dark"] #v-contracts{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--line:#223863;--card:#0F2552;--field:#081631;--gold-d:#C9A24B;--bad:#FF8B80;--badbg:#3A1A22;--warn:#F5C451;--warnbg:#3A3015;--ok:#6EE0A5;--okbg:#10382B;color-scheme:dark}
+#v-contracts *{box-sizing:border-box}
+#v-contracts{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7}
+#v-contracts :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#v-contracts .wrap{max-width:1092px;margin:0 auto;padding:0 18px}
+#v-contracts main{padding:24px 0 56px}
+#v-contracts h1{font-size:clamp(22px,4vw,30px);margin:0 0 4px}
+#v-contracts .sub{color:var(--mute);margin:0 0 18px}
+#v-contracts .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+#v-contracts h3{margin:0 0 10px;font-size:17px}
+#v-contracts details.card>summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;align-items:center;gap:8px}
+#v-contracts details.card>summary::-webkit-details-marker{display:none}
+#v-contracts details.card>summary::before{content:"◂";color:var(--gold);transition:transform .15s}
+#v-contracts details.card[open]>summary::before{transform:rotate(-90deg)}
+#v-contracts details.card>.in{margin-top:14px}
+#v-contracts .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#v-contracts label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+#v-contracts input[type=text],#v-contracts input[type=email],#v-contracts input[type=number],#v-contracts input[type=date],#v-contracts select,#v-contracts textarea,#v-contracts input:not([type]){font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+#v-contracts textarea{resize:vertical;line-height:1.8}
+#v-contracts .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#v-contracts .b{font:inherit;font-weight:500;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+#v-contracts .b:hover{border-color:var(--gold)}
+#v-contracts .b.pri{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+#v-contracts .b.dng{color:var(--bad)}
+#v-contracts .chk{display:inline-flex;grid-auto-flow:column;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+#v-contracts .chk input{width:auto}
+#v-contracts .drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute);margin-bottom:12px;background:var(--field)}
+#v-contracts .drop.on{border-color:var(--gold);background:var(--warnbg)}
+#v-contracts .hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+#v-contracts .hint.bad{color:var(--bad)}
+#v-contracts .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+#v-contracts .st{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#v-contracts .st small{display:block;color:var(--mute);font-size:12px}
+#v-contracts .st b{font-size:19px}
+#v-contracts .st.bad b{color:var(--bad)}#v-contracts .st.warn b{color:var(--warn)}#v-contracts .st.ok b{color:var(--ok)}
+#v-contracts .msg{border-radius:10px;padding:9px 12px;font-size:14px;margin:0 0 12px;display:none}
+#v-contracts .msg.on{display:block}
+#v-contracts .msg.err{background:var(--badbg);color:var(--bad)}#v-contracts .msg.ok{background:var(--okbg);color:var(--ok)}#v-contracts .msg.inf{background:var(--warnbg);color:var(--warn)}
+#v-contracts .errs{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:4px;font-size:13px;max-height:200px;overflow:auto}
+#v-contracts .errs li{background:var(--badbg);color:var(--bad);border-radius:8px;padding:5px 10px}
+#v-contracts .errs li.w{background:var(--warnbg);color:var(--warn)}
+#v-contracts .errs li.o{background:var(--okbg);color:var(--ok)}
+#v-contracts .tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:520px;margin-top:10px}
+#v-contracts table.dt{border-collapse:collapse;width:100%;min-width:1280px;font-size:13px}
+#v-contracts table.dt th{position:sticky;top:0;background:var(--navy);color:#fff;font-weight:500;padding:8px 6px;z-index:1;white-space:nowrap}
+#v-contracts table.dt td{border-top:1px solid var(--line);padding:3px;vertical-align:top}
+#v-contracts table.dt td.n{text-align:center;color:var(--mute);width:34px;padding-top:9px}
+#v-contracts table.dt input,#v-contracts table.dt select{padding:6px 7px;font-size:13px;border-radius:6px}
+#v-contracts table.dt input.bad{border-color:var(--bad);background:var(--badbg)}
+#v-contracts table.dt input.warn{border-color:var(--warn);background:var(--warnbg)}
+#v-contracts table.dt td.nt{font-size:12px;min-width:230px;padding-top:7px;color:var(--ok)}
+#v-contracts table.dt td.nt.e{color:var(--bad)}#v-contracts table.dt td.nt.w{color:var(--warn)}
+#v-contracts table.dt td.fl{text-align:center;padding-top:7px;font-size:13px;min-width:70px}
+#v-contracts table.dt .x{border:0;background:none;color:var(--bad);cursor:pointer;font-size:16px;padding:6px}
+#v-contracts .num{direction:ltr;text-align:center}
+#v-contracts .empty{padding:26px;text-align:center;color:var(--mute)}
+#v-contracts .cklist{display:grid;gap:6px}
+#v-contracts .cklist label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--text)}
+#v-contracts .cklist input{width:auto;margin-top:6px}
+#v-contracts .cklist .auto{color:var(--ok)}
+#ct-pp{display:none}
+@media (max-width:700px){#v-contracts .wrap{padding:0 10px}#v-contracts .b{padding:9px 12px;font-size:14px}#v-contracts .grid{grid-template-columns:1fr 1fr;gap:10px}#v-contracts .btns .b{flex:1 1 44%}#v-contracts .card{padding:14px}#v-contracts .stats{grid-template-columns:1fr 1fr}}
+@media (hover:none){#v-contracts .gdt{display:none}}
+@media print{
+ body.pct>*:not(#v-contracts){display:none!important}
+ body.pct::before{display:none!important}
+ body.pct{background:#fff!important;padding:0!important;margin:0!important}
+ body.pct #v-contracts{display:block!important;background:#fff!important;min-height:0!important;padding:0!important}
+ body.pct #v-contracts main{padding:0!important}
+ body.pct #v-contracts .wrap{max-width:none!important;padding:0!important}
+ body.pct #v-contracts .wrap>*:not(#ct-pp){display:none!important}
+ body.pct #ct-pp{display:block!important;color:#000;background:#fff;direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11px;line-height:1.6}
+ #ct-pp *{color:#000}
+ #ct-pp h2{font-size:16px;margin:0 0 4px;text-align:center}
+ #ct-pp .t2{font-size:11px;text-align:center;margin:0 0 8px}
+ #ct-pp .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;margin:0 0 8px;font-size:11px}
+ #ct-pp .mt span{border-bottom:1px dotted #000;padding:1px 2px}
+ #ct-pp table{width:100%;border-collapse:collapse;font-size:10.5px}
+ #ct-pp th,#ct-pp td{border:1px solid #000;padding:3px 4px;text-align:center}
+ #ct-pp th{background:#E6E6E6;font-weight:700}
+ #ct-pp td.nm,#ct-pp td.rt{text-align:right}
+ #ct-pp thead{display:table-header-group}
+ #ct-pp tr{break-inside:avoid;page-break-inside:avoid}
+ #ct-pp .sg{display:flex;justify-content:space-between;margin-top:26px;font-weight:700;break-inside:avoid}
+ #ct-pp .sg div{width:42%;border:1px solid #000;min-height:90px;padding:6px 10px;text-align:center}
+ #ct-pp .fn{font-size:9.5px;margin-top:8px}
+}
+</style>
 <style id="pay-css">#v-calculators .gdrop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute);margin:14px 0 12px;background:var(--field)}
 #v-calculators .gdrop.on{border-color:var(--gold)}
 #v-calculators .gbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -243,7 +333,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 @media print{#calculators__pp td.tfk{text-align:right;font-size:8.5px}}
 </style>
 <style id="site-polish">
-@media(min-width:900px){.qa{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:900px){.qa{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 #v-calculators input:not([type=checkbox]),#v-calculators select{min-height:46px}
 #v-calculators select{height:46px}
 #v-calculators .f label{align-content:space-between}
@@ -254,7 +344,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 </style>
 </head>
 <body>
-<div id="top"><div class="in"><a class="lg" href="#home">Practical <b>HR</b> Academy</a><nav aria-label="التنقل الرئيسي"><a href="#home" data-r="home">الرئيسية</a><a href="#videos" data-r="videos">الفيديوهات</a><a href="#calculators" data-r="calculators">الحاسبات</a><a href="#form2" data-r="form2">استمارة 2</a><a href="#advisor" data-r="advisor">المستشار الذكي</a><a href="#library" data-r="library">المكتبة القانونية</a></nav></div></div>
+<div id="top"><div class="in"><a class="lg" href="#home">Practical <b>HR</b> Academy</a><nav aria-label="التنقل الرئيسي"><a href="#home" data-r="home">الرئيسية</a><a href="#videos" data-r="videos">الفيديوهات</a><a href="#calculators" data-r="calculators">الحاسبات</a><a href="#form2" data-r="form2">استمارة 2</a><a href="#contracts" data-r="contracts">إيداع العقود</a><a href="#advisor" data-r="advisor">المستشار الذكي</a><a href="#library" data-r="library">المكتبة القانونية</a></nav></div></div>
 <section class="view" id="v-home" data-v="home">
 
 
@@ -274,7 +364,7 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 <div class="tag">تعلّم • طبّق • طوّر مستقبلك المهني</div>
 </div></div>
 
-<section class="qs"><div class="qw"><h2>ابدأ من هنا</h2><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#form2"><span class="qi" aria-hidden="true">📝</span><b>استمارة 2 تأمينات</b><small>ارفع شيت Excel واطبع الاستمارة PDF</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><section id="home__services"><div class="wrap">
+<section class="qs"><div class="qw"><h2>ابدأ من هنا</h2><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#form2"><span class="qi" aria-hidden="true">📝</span><b>استمارة 2 تأمينات</b><small>ارفع شيت Excel واطبع الاستمارة PDF</small></a><a class="qc" href="#contracts"><span class="qi" aria-hidden="true">📑</span><b>إيداع عقود العمل</b><small>جهّز النسخة الرابعة لمكتب العمل (قرار 214)</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><section id="home__services"><div class="wrap">
 <h2>خدمات الأكاديمية</h2><p class="sub">ست مسارات تغطي ما يحتاجه أخصائي الموارد البشرية يومياً.</p>
 <div class="grid">
 <div class="card"><h3>قانون العمل المصري</h3><p>شرح المواد والتطبيقات العملية</p><small>Labor Law</small></div>
@@ -557,7 +647,78 @@ html[data-theme="dark"] #v-form2{--bg:#081631;--text:#F3F5FB;--mute:#A9B5D0;--li
 </div></main>
 </section>
 
-<section class="view" id="v-more" data-v="more"><div class="qw"><h1 class="mh">كل الأقسام</h1><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#form2"><span class="qi" aria-hidden="true">📝</span><b>استمارة 2 تأمينات</b><small>ارفع شيت Excel واطبع الاستمارة PDF</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><footer class="ft"><div class="fw">
+<section class="view" id="v-contracts" data-v="contracts">
+<main><div class="wrap">
+<div class="ct-ui">
+<h1>إيداع عقود العمل بمكتب العمل</h1>
+<p class="sub">تجهيز النسخة الرابعة من العقود وفق قرار وزير العمل رقم 214 لسنة 2025: بيان العاملين (PDF وExcel)، وتسمية ملفات العقود، ونص رسالة البريد، وقائمة المرفقات، وحزمة جاهزة للإرسال.</p>
+
+<details class="card" open>
+<summary>١) بيانات المنشأة والإرسال</summary>
+<div class="in"><div class="grid" id="ct-co"></div>
+<p class="hint" id="ct-co-msg"></p></div>
+</details>
+
+<div class="card">
+<h3>٢) بيانات العاملين والعقود</h3>
+<div class="drop" id="ct-drop"><div><span class="gdt">اسحب ملف Excel (‎.xlsx / .xls / .csv‎) هنا، أو </span>ارفع ملف الشيت من زر الرفع.</div>
+<div class="btns" style="justify-content:center;margin-top:10px">
+<button type="button" class="b pri" id="ct-up">📤 رفع ملف Excel</button>
+<button type="button" class="b" id="ct-tpl">⬇ تحميل نموذج Excel</button>
+<button type="button" class="b" id="ct-add">＋ إضافة عامل</button>
+</div>
+<input type="file" id="ct-file" accept=".xlsx,.xls,.csv" hidden>
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="ct-rep" checked> استبدال البيانات الحالية عند الرفع</label>
+<p class="hint">الأعمدة: اسم العامل، الرقم القومي (أو جواز السفر للأجنبي)، المهنة، الأجر، تاريخ بداية العقد، نوع العقد (محدد / غير محدد)، تاريخ النهاية أو المدة بالشهور للمحدد، ثم اختيارياً: الحدث (جديد / تجديد / انتهاء دون تجديد / إنهاء) وتاريخه والجنسية.</p></div>
+<div class="msg" id="ct-msg" role="status"></div>
+<label class="chk"><input type="checkbox" id="ct-all"> تضمين العقود المعفاة أو المؤجلة (م5) في البيان رغم ذلك</label>
+<div class="stats" id="ct-stats" style="margin-top:10px"></div>
+<ul class="errs" id="ct-errs"></ul>
+<div class="tw"><table class="dt" id="ct-tbl"><thead><tr><th>#</th><th>اسم العامل</th><th>الرقم القومي / الجواز</th><th>المهنة</th><th>الأجر</th><th>بداية العقد</th><th>نوع العقد</th><th>نهاية العقد</th><th>الحدث</th><th>تاريخ الحدث</th><th>الحالة والملاحظات</th><th>ملف العقد</th><th></th></tr></thead><tbody id="ct-tb"></tbody></table></div>
+</div>
+
+<div class="card">
+<h3>٣) ملفات العقود (PDF)</h3>
+<div class="drop" id="ct-pdrop"><div><span class="gdt">اسحب ملفات العقود هنا، أو </span>اختر ملفات PDF، ملف لكل عقد.</div>
+<div class="btns" style="justify-content:center;margin-top:10px"><button type="button" class="b pri" id="ct-pup">📎 اختيار ملفات العقود</button><button type="button" class="b dng" id="ct-pclr">إزالة الملفات</button></div>
+<input type="file" id="ct-pfile" accept=".pdf,application/pdf" multiple hidden>
+<p class="hint">تُطابَق الملفات مع العاملين تلقائياً برقم قومي (14 رقماً) داخل اسم الملف، أو باسم العامل، ثم تُعاد تسميتها «الاسم - الرقم القومي.pdf» كما يشترط القرار. الملفات لا تُرفع لأي جهة، وتبقى داخل متصفحك.</p></div>
+<div class="msg" id="ct-pmsg" role="status"></div>
+<ul class="errs" id="ct-plist"></ul>
+</div>
+
+<div class="card">
+<h3>٤) نص رسالة البريد الإلكتروني</h3>
+<p class="hint" style="margin:0 0 10px">يشترط القرار إرسال العقود من البريد الإلكتروني الرسمي المعتمد للشركة، وأن تتضمن الرسالة اسم الشركة ومقر عملها الرئيسي أو الفرع ورقمها التأميني وعدد العقود المرفقة.</p>
+<label>الموضوع<input type="text" id="ct-subj" autocomplete="off"></label>
+<label style="margin-top:10px">نص الرسالة<textarea id="ct-body" rows="12"></textarea></label>
+<div class="btns" style="margin-top:10px">
+<button type="button" class="b" id="ct-regen">↺ إعادة توليد النص</button>
+<button type="button" class="b" id="ct-csubj">نسخ الموضوع</button>
+<button type="button" class="b" id="ct-cbody">نسخ النص</button>
+<button type="button" class="b pri" id="ct-mailto">✉ فتح في برنامج البريد</button>
+<button type="button" class="b" id="ct-gmail">فتح في Gmail</button>
+</div>
+<p class="hint">لا يمكن إرفاق الملفات تلقائياً من الموقع؛ بعد فتح الرسالة أرفق الملفات من القائمة بالأسفل ثم أرسل من البريد الرسمي للشركة.</p>
+</div>
+
+<div class="card">
+<h3>٥) المخرجات وقائمة المرفقات</h3>
+<div class="btns">
+<button type="button" class="b pri" id="ct-print">🖨 بيان العاملين (طباعة / PDF)</button>
+<button type="button" class="b" id="ct-xls">📊 بيان العاملين Excel</button>
+<button type="button" class="b" id="ct-zip">🗜 تحميل حزمة ZIP</button>
+</div>
+<p class="hint">الحزمة تضم: بيان العاملين Excel، والعقود المطابقة بأسمائها الصحيحة، ونص الرسالة. إن لم تقبل المديرية ملفاً مضغوطاً فاستخرج الملفات وأرفقها منفصلة. ويُطلب ختم البيان بخاتم المنشأة قبل إرساله بصيغة PDF.</p>
+<h4 style="margin:14px 0 6px">قائمة المرفقات المطلوبة</h4>
+<div class="cklist" id="ct-ck"></div>
+</div>
+</div>
+<div id="ct-pp" aria-hidden="true"></div>
+</div></main>
+</section>
+
+<section class="view" id="v-more" data-v="more"><div class="qw"><h1 class="mh">كل الأقسام</h1><div class="qa"><a class="qc" href="#videos"><span class="qi" aria-hidden="true">🎬</span><b>الفيديوهات</b><small>سلاسل الدروس والحلقات</small></a><a class="qc" href="#advisor"><span class="qi" aria-hidden="true">🤖</span><b>المستشار الذكي</b><small>اسأل عن القانون واحصل على الإجابة برقم المادة</small></a><a class="qc" href="#calculators"><span class="qi" aria-hidden="true">🧮</span><b>الحاسبات</b><small>الراتب والإجازات والعمل الإضافي</small></a><a class="qc" href="#form2"><span class="qi" aria-hidden="true">📝</span><b>استمارة 2 تأمينات</b><small>ارفع شيت Excel واطبع الاستمارة PDF</small></a><a class="qc" href="#contracts"><span class="qi" aria-hidden="true">📑</span><b>إيداع عقود العمل</b><small>جهّز النسخة الرابعة لمكتب العمل (قرار 214)</small></a><a class="qc" href="#library"><span class="qi" aria-hidden="true">⚖️</span><b>المكتبة القانونية</b><small>قانون العمل والتأمينات وترخيص الأجانب</small></a></div></div></section><footer class="ft"><div class="fw">
 <p class="fd"><b>تنبيه:</b> هذا الموقع للتعلم والتثقيف فقط وليس استشارة قانونية أو ضريبية أو تأمينية. الحسابات تقريبية، والنصوص القانونية مستخرجة آلياً وقد تحتوي على أخطاء، فارجع دائماً إلى النسخ الرسمية والجهات المختصة قبل اتخاذ أي قرار.</p>
 <p class="fc"><b>هشام خميس</b> · خليك على تواصل معايا</p>
 <div class="fl">
@@ -837,7 +998,7 @@ setLaw(0);
 
 })();
 (function(){
-  var R=["home", "videos", "calculators", "form2", "advisor", "library", "more"],T={"home": "الرئيسية", "videos": "الفيديوهات", "calculators": "الحاسبات", "form2": "استمارة 2 تأمينات", "advisor": "المستشار الذكي", "library": "المكتبة القانونية", "more": "كل الأقسام"},MAP={videos:'more',form2:'more'};
+  var R=["home", "videos", "calculators", "form2", "contracts", "advisor", "library", "more"],T={"home": "الرئيسية", "videos": "الفيديوهات", "calculators": "الحاسبات", "form2": "استمارة 2 تأمينات", "contracts": "إيداع عقود العمل", "advisor": "المستشار الذكي", "library": "المكتبة القانونية", "more": "كل الأقسام"},MAP={videos:'more',form2:'more',contracts:'more'};
   function route(){
     var h=(location.hash||'#home').slice(1);if(R.indexOf(h)<0)return;
     document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.dataset.v===h)});
@@ -1553,6 +1714,467 @@ window.addEventListener('afterprint',cleanup);
 $('gclr').addEventListener('click',function(){if(!rows.length)return;if(confirm('مسح جدول العاملين الحالي؟')){rows=[];res=[];render();say('تم المسح.','ok')}});
 render();
 window.__payBulk={rowsFromAoa:rowsFromAoa,setRows:function(r){rows=r;calcAll()},res:function(){return res},setMode:function(m){mode=m}};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var root=document.getElementById('v-contracts');if(!root)return;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CUT='2025-09-01',MAXR=3000;
+var EVL={'new':'عقد جديد',renew:'تجديد العقد',nonrenew:'انتهاء دون تجديد',end:'إنهاء العقد'};
+var CO=[['name','اسم الشركة / المنشأة','text'],['hq','مقر العمل','sel'],['loc','اسم أو عنوان الفرع / المقر','text'],['ins','الرقم التأميني للمنشأة','num',9],['dir','مديرية العمل المختصة','text'],['dirMail','البريد الإلكتروني للمديرية','email'],['mail','البريد الرسمي المعتمد للشركة (المرسِل)','email'],['resp','اسم المسئول عن الإرسال','text'],['role','صفته','text'],['phone','هاتف للتواصل','text'],['sendDate','تاريخ الإرسال','date'],['minw','الحد الأدنى للأجور (للتنبيه فقط)','number']];
+var state={co:{hq:'main',minw:8500},rows:[],files:[],allInc:false};
+var bodyDirty=false;
+
+/* ---------- أدوات ---------- */
+function ad2en(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776})}
+function clean(s){return ad2en(s).replace(/[\s\u200e\u200f\u00a0'‘’`]/g,'')}
+function pad(n){n=String(n);return n.length<2?'0'+n:n}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function key(s){return norm(ad2en(s)).replace(/[^\u0621-\u064Aa-z0-9]/g,'')}
+function pnum(v){if(typeof v==='number')return isFinite(v)?v:NaN;var s=ad2en(v).replace(/[,،\s]/g,'').replace(/[^\d.\-]/g,'');if(s===''||s==='.'||s==='-')return NaN;var n=Number(s);return isFinite(n)?n:NaN}
+function validYMD(y,m,d){var t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d}
+function iso(y,m,d){return y+'-'+pad(m)+'-'+pad(d)}
+function parseDate(v){
+  if(v===''||v==null)return '';
+  if(typeof v==='number'){if(v>20000&&v<80000){var dt=new Date(Math.round((v-25569)*86400000));return iso(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())}return ''}
+  var s=ad2en(v).trim(),m,y,mo,d;
+  if((m=s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/))){y=+m[1];mo=+m[2];d=+m[3]}
+  else if((m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=y>50?1900:2000}
+  else if(/^\d{5}$/.test(s))return parseDate(Number(s));
+  else return '';
+  return validYMD(y,mo,d)?iso(y,mo,d):'';
+}
+function dmy(i){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(i||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''}
+function todayISO(){var t=new Date();return iso(t.getFullYear(),t.getMonth()+1,t.getDate())}
+function addDays(i,n){var p=i.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+function addMonths(i,n){var p=i.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1+n,p[2]));var e=new Date(Date.UTC(p[0],p[1]-1+n+1,0));if(d.getUTCDate()!==p[2])d=e;d=new Date(d.getTime()-86400000);return iso(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+function dayDiff(a,b){var x=a.split('-').map(Number),y=b.split('-').map(Number);return Math.round((Date.UTC(y[0],y[1]-1,y[2])-Date.UTC(x[0],x[1]-1,x[2]))/86400000)}
+var GOV={};'01 02 03 04 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 31 32 33 34 35 88'.split(' ').forEach(function(g){GOV[g]=1});
+function nidCheck(n){
+  if(!/^\d+$/.test(n))return 'الرقم القومي يجب أن يكون أرقاماً فقط';
+  if(n.length!==14)return 'الرقم القومي يجب أن يتكون من 14 رقماً (الحالي '+n.length+')';
+  var c=n.charAt(0);if(c!=='2'&&c!=='3')return 'أول رقم في الرقم القومي يجب أن يكون 2 أو 3';
+  var y=(c==='2'?1900:2000)+Number(n.substr(1,2)),m=Number(n.substr(3,2)),d=Number(n.substr(5,2));
+  if(!validYMD(y,m,d))return 'تاريخ الميلاد داخل الرقم القومي غير صحيح';
+  if(!GOV[n.substr(7,2)])return 'كود المحافظة داخل الرقم القومي غير صحيح';
+  return '';
+}
+function newRow(){return{name:'',nid:'',job:'',wage:'',start:'',type:'',end:'',ev:'new',evd:'',nat:''}}
+function isBlank(r){return !(String(r.name||'').trim()||clean(r.nid)||String(r.job||'').trim()||String(r.wage||'').trim()||String(r.start||'').trim())}
+var mT;function say(id,t,k){var m=$(id);m.className='msg on '+(k||'inf');m.textContent=t;clearTimeout(mT);if(k!=='err')mT=setTimeout(function(){m.className='msg'},9000)}
+function fmtW(v){var n=pnum(v);if(isNaN(n))return '';return n%1===0?String(n):n.toFixed(2)}
+
+/* ---------- الفحص والحالة ---------- */
+var VER=[];
+function infoAll(){
+  var dn={};state.rows.forEach(function(r){if(isBlank(r))return;var n=clean(r.nid);if(n)dn[n]=(dn[n]||0)+1});
+  return state.rows.map(function(r){return isBlank(r)?null:info(r,dn)});
+}
+function info(r,dn){
+  var E={},W={},nid=clean(r.nid),foreign=/اجنب|غير مصري|foreign/.test(norm(r.nat));
+  if(!String(r.name||'').trim())E.name='اسم العامل مطلوب';
+  if(!nid)E.nid='الرقم القومي مطلوب';
+  else if(foreign){if(nid.length<5)E.nid='رقم جواز السفر غير صالح'}
+  else{var ne=nidCheck(nid);if(ne)E.nid=ne}
+  if(!E.nid&&dn[nid]>1)W.nid='الرقم مكرر في أكثر من صف (قد يكون تجديداً لنفس العامل)';
+  if(!String(r.job||'').trim())E.job='المهنة مطلوبة';
+  var w=pnum(r.wage);
+  if(String(r.wage||'').trim()==='')E.wage='الأجر مطلوب';else if(isNaN(w)||w<=0)E.wage='الأجر غير صالح';
+  else if(w<Number(state.co.minw||0))W.wage='الأجر أقل من الحد الأدنى للأجور ('+state.co.minw+')';
+  var sd=parseDate(r.start);
+  if(!String(r.start||'').trim())E.start='تاريخ بداية العقد مطلوب';else if(!sd)E.start='تاريخ غير صالح (يوم/شهر/سنة)';
+  if(r.type!=='open'&&r.type!=='fixed')E.type='اختر نوع العقد';
+  var ed=parseDate(r.end);
+  if(r.type==='fixed'){
+    if(!String(r.end||'').trim())E.end='تاريخ نهاية العقد المحدد المدة مطلوب';
+    else if(!ed)E.end='تاريخ غير صالح';
+    else if(sd&&ed<=sd)E.end='نهاية العقد قبل بدايته';
+  }
+  var evd=parseDate(r.evd);
+  if(r.ev!=='new'){if(!String(r.evd||'').trim())E.evd='تاريخ الحدث مطلوب';else if(!evd)E.evd='تاريخ غير صالح'}
+  var inc=true,st='',late=false;
+  if(r.ev==='new'&&sd&&sd<CUT){
+    if(r.type==='open'){inc=false;st='معفى من الإيداع (م5): عقد غير محدد المدة مبرم قبل 1/9/2025'}
+    else if(r.type==='fixed'){inc=false;st='يُودع عند أول تجديد (م5): عقد محدد المدة مبرم قبل 1/9/2025'}
+  }
+  if(r.ev!=='new'&&evd){
+    var due=addDays(evd,15),df=dayDiff(todayISO(),due);
+    st=EVL[r.ev]+': آخر موعد للإيداع '+dmy(due)+(df>=0?' (متبقي '+df+' يوم)':' (متأخر '+(-df)+' يوم)');
+    if(df<0){late=true;W.evd='تجاوز مهلة 15 يوماً (م4)'}
+  }
+  if(!st&&inc)st='مطلوب إيداع نسخة العقد';
+  return{E:E,W:W,inc:inc||state.allInc,st:st,late:late,exempt:!inc};
+}
+function included(){var V=VER.length?VER:infoAll();var out=[];state.rows.forEach(function(r,i){if(V[i]&&V[i].inc)out.push(r)});return out}
+
+/* ---------- مطابقة ملفات العقود ---------- */
+function safeName(s){return String(s).replace(/[\\\/:*?"<>|\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim()}
+function contractName(r){return safeName(String(r.name).trim()+' - '+clean(r.nid))+'.pdf'}
+function matchFiles(){
+  var rows=state.rows,map={},unmatched=[];
+  state.files.forEach(function(f){
+    var base=f.name.replace(/\.pdf$/i,''),bk=key(base),found=-1,i,cands=[];
+    for(i=0;i<rows.length;i++){var nk=key(rows[i].nid);if(nk&&nk.length>=5&&bk.indexOf(nk)>-1)cands.push(i)}
+    if(!cands.length)for(i=0;i<rows.length;i++){var nm=key(rows[i].name);if(nm&&nm.length>=5&&(bk.indexOf(nm)>-1||(bk.length>=6&&nm.indexOf(bk)>-1)))cands.push(i)}
+    for(i=0;i<cands.length;i++){if(!map[cands[i]]){found=cands[i];break}}
+    if(found<0&&cands.length)found=cands[0];
+    if(found<0)unmatched.push(f);else if(!map[found])map[found]=f;else unmatched.push(f);
+  });
+  return{map:map,unmatched:unmatched};
+}
+
+/* ---------- لوحة المنشأة ---------- */
+function coErr(){
+  var e=[],c=state.co,i=clean(c.ins||'');
+  if(i&&(!/^\d+$/.test(i)||i.length>9))e.push('الرقم التأميني للمنشأة يجب أن يكون أرقاماً فقط وحتى 9 أرقام');
+  ['mail','dirMail'].forEach(function(k){var v=String(c[k]||'').trim();if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))e.push((k==='mail'?'البريد الرسمي للشركة':'بريد المديرية')+' غير صالح')});
+  return e;
+}
+function showCoMsg(){var e=coErr(),m=$('ct-co-msg');m.className='hint'+(e.length?' bad':'');m.textContent=e.length?e.join(' • '):'البيانات تُعالج داخل متصفحك فقط ولا تُحفظ ولا تُرسل لأي جهة، وتُمسح عند تحديث الصفحة.'}
+function buildCo(){
+  var h='';
+  CO.forEach(function(f){
+    var k=f[0],t=f[2],inp;
+    if(t==='sel')inp='<select data-co="'+k+'"><option value="main">المقر الرئيسي</option><option value="branch">فرع</option></select>';
+    else if(t==='email')inp='<input type="text" dir="ltr" inputmode="email" data-co="'+k+'" autocomplete="off" placeholder="name@company.com">';
+    else if(t==='date')inp='<input type="date" data-co="'+k+'">';
+    else if(t==='number')inp='<input type="number" inputmode="decimal" min="0" data-co="'+k+'">';
+    else inp='<input type="text"'+(t==='num'?' inputmode="numeric" maxlength="'+f[3]+'"':'')+' data-co="'+k+'" autocomplete="off">';
+    h+='<label>'+esc(f[1])+inp+'</label>';
+  });
+  $('ct-co').innerHTML=h;
+  [].forEach.call(root.querySelectorAll('[data-co]'),function(i){
+    var k=i.getAttribute('data-co');i.value=state.co[k]!=null?state.co[k]:'';
+    var fn=function(){state.co[k]=i.value;showCoMsg();refresh(false)};
+    i.addEventListener('input',fn);i.addEventListener('change',fn);
+  });
+  showCoMsg();
+}
+
+/* ---------- الجدول ---------- */
+function inp(k,v,cls){return '<input data-k="'+k+'" value="'+esc(v)+'" class="'+(cls||'')+'" autocomplete="off">'}
+function sel(k,v,opts){var h='<select data-k="'+k+'">';opts.forEach(function(o){h+='<option value="'+o[0]+'"'+(String(v)===o[0]?' selected':'')+'>'+o[1]+'</option>'});return h+'</select>'}
+var TYPES=[['','اختر'],['fixed','محدد المدة'],['open','غير محدد المدة']];
+var EVS=[['new',EVL['new']],['renew',EVL.renew],['nonrenew',EVL.nonrenew],['end',EVL.end]];
+function renderTable(){
+  var tb=$('ct-tb');
+  if(!state.rows.length){tb.innerHTML='<tr><td colspan="13" class="empty">لا توجد بيانات بعد. ارفع ملف Excel أو اضغط «إضافة عامل».</td></tr>';refresh(false);return}
+  var h='';
+  state.rows.forEach(function(r,i){
+    h+='<tr data-i="'+i+'"><td class="n">'+(i+1)+'</td><td style="min-width:180px">'+inp('name',r.name)+'</td><td style="min-width:150px">'+inp('nid',r.nid,'num')+'</td><td style="min-width:130px">'+inp('job',r.job)+'</td><td style="min-width:90px">'+inp('wage',r.wage,'num')+'</td><td style="min-width:105px">'+inp('start',r.start,'num')+'</td><td style="min-width:120px">'+sel('type',r.type,TYPES)+'</td><td style="min-width:105px">'+inp('end',r.end,'num')+'</td><td style="min-width:130px">'+sel('ev',r.ev,EVS)+'</td><td style="min-width:105px">'+inp('evd',r.evd,'num')+'</td><td class="nt"></td><td class="fl"></td><td><button type="button" class="x" data-del="1" aria-label="حذف الصف">✕</button></td></tr>';
+  });
+  tb.innerHTML=h;refresh(false);
+}
+var rT;function refresh(now){clearTimeout(rT);if(now)run();else rT=setTimeout(run,150)}
+function run(){
+  var V=infoAll();VER=V;var M=matchFiles(),ne=0,nw=0,nInc=0,nEx=0,nLate=0,list=[];
+  var trs=root.querySelectorAll('#ct-tb tr[data-i]');
+  state.rows.forEach(function(r,i){
+    var v=V[i],tr=trs[i];if(!v){if(tr){tr.querySelector('.nt').textContent='';tr.querySelector('.fl').textContent='';[].forEach.call(tr.querySelectorAll('input'),function(x){x.classList.remove('bad','warn')})}return}
+    var ek=Object.keys(v.E),wk=Object.keys(v.W);ne+=ek.length;nw+=wk.length;
+    if(v.inc)nInc++;if(v.exempt)nEx++;if(v.late)nLate++;
+    ek.forEach(function(k){list.push({i:i,m:v.E[k],c:''})});wk.forEach(function(k){list.push({i:i,m:v.W[k],c:'w'})});
+    if(tr){
+      [].forEach.call(tr.querySelectorAll('[data-k]'),function(x){var k=x.getAttribute('data-k');x.classList.remove('bad','warn');if(v.E[k])x.classList.add('bad');else if(v.W[k])x.classList.add('warn');x.title=v.E[k]||v.W[k]||''});
+      var nt=tr.querySelector('.nt'),msgs=ek.map(function(k){return v.E[k]}).concat(wk.map(function(k){return v.W[k]}));
+      nt.textContent=(v.st?v.st+(msgs.length?' • ':''):'')+msgs.join(' • ');nt.className='nt'+(ek.length?' e':(wk.length?' w':''));
+      tr.querySelector('.fl').textContent=state.files.length?(M.map[i]?'✔ موجود':'—'):'';
+    }
+  });
+  var haveF=0;state.rows.forEach(function(r,i){if(V[i]&&V[i].inc&&M.map[i])haveF++});
+  var tot=state.rows.filter(function(r){return !isBlank(r)}).length;
+  $('ct-stats').innerHTML=
+    '<div class="st"><small>إجمالي الصفوف</small><b>'+tot+'</b></div>'+
+    '<div class="st ok"><small>مطلوب إيداعها (في البيان)</small><b>'+nInc+'</b></div>'+
+    '<div class="st"><small>معفاة / مؤجلة (م5)</small><b>'+nEx+'</b></div>'+
+    '<div class="st '+(nLate?'warn':'')+'"><small>متأخرة عن مهلة 15 يوماً</small><b>'+nLate+'</b></div>'+
+    '<div class="st '+(ne?'bad':(tot?'ok':''))+'"><small>أخطاء (يجب تصحيحها)</small><b>'+ne+'</b></div>'+
+    '<div class="st"><small>ملفات عقود مطابقة</small><b>'+haveF+' / '+nInc+'</b></div>';
+  var el=$('ct-errs'),h='';
+  list.sort(function(a,b){return (a.c==='w')-(b.c==='w')||a.i-b.i}).slice(0,30).forEach(function(x){h+='<li class="'+x.c+'">'+(x.c?'تنبيه — ':'')+'صف '+(x.i+1)+': '+esc(x.m)+'</li>'});
+  if(list.length>30)h+='<li class="w">… و'+(list.length-30)+' ملاحظة أخرى (راجع عمود الحالة)</li>';
+  el.innerHTML=h;
+  /* ملفات العقود */
+  var pl='';
+  if(state.files.length){
+    pl+='<li class="o">'+Object.keys(M.map).length+' ملف طابق عاملاً من أصل '+state.files.length+'</li>';
+    M.unmatched.forEach(function(f){pl+='<li>لم يُطابق أي عامل: '+esc(f.name)+'</li>'});
+    state.rows.forEach(function(r,i){if(V[i]&&V[i].inc&&!M.map[i])pl+='<li class="w">لا يوجد ملف عقد للعامل: '+esc(r.name||('صف '+(i+1)))+'</li>'});
+  }
+  $('ct-plist').innerHTML=pl;
+  renderCk(haveF,nInc);renderEmail();
+}
+
+/* ---------- الرسالة ---------- */
+function emailParts(){
+  var c=state.co,rows=included(),n=rows.length,cnt={};
+  rows.forEach(function(r){cnt[r.ev]=(cnt[r.ev]||0)+1});
+  var site=c.hq==='branch'?'فرع'+(c.loc?' '+c.loc:''):'المقر الرئيسي'+(c.loc?' – '+c.loc:'');
+  var subj='إيداع النسخة الرابعة من عقود العمل – '+(c.name||'[اسم الشركة]')+' – الرقم التأميني '+(c.ins||'[الرقم التأميني]')+' – عدد العقود '+n;
+  var bits=[];if(cnt['new'])bits.push(cnt['new']+' عقد جديد');if(cnt.renew)bits.push(cnt.renew+' تجديد');if(cnt.nonrenew)bits.push(cnt.nonrenew+' انتهاء دون تجديد');if(cnt.end)bits.push(cnt.end+' إنهاء');
+  var body='السادة / '+(c.dir||'مديرية العمل المختصة')+'\nتحية طيبة وبعد،\n\n'+
+  'عملاً بأحكام قرار وزير العمل رقم 214 لسنة 2025 بشأن إيداع عقود العمل، نتشرف بإرسال النسخة الرابعة من عقود العمل الخاصة بالمنشأة، وبياناتها كما يلي:\n\n'+
+  '• اسم الشركة: '+(c.name||'[اسم الشركة]')+'\n'+
+  '• مقر العمل: '+site+'\n'+
+  '• الرقم التأميني للمنشأة: '+(c.ins||'[الرقم التأميني]')+'\n'+
+  '• عدد العقود المرفقة: '+n+(bits.length?' ('+bits.join('، ')+')':'')+'\n\n'+
+  'المرفقات:\n1) نسخة معتمدة من السجل التجاري أو الصناعي.\n2) صورة البطاقة الضريبية للمنشأة.\n3) صورة بطاقة الرقم القومي أو جواز سفر صاحب العمل أو رئيس مجلس الإدارة.\n4) بيان بأسماء العاملين وأرقامهم القومية وأجورهم والمهن التي يعملون بها ومدة العقد (مختوم بخاتم المنشأة) بصيغتي PDF وExcel.\n5) عقود العمل، كل عقد في ملف PDF منفصل باسم العامل ورقمه القومي.\n\n'+
+  'وتفضلوا بقبول فائق الاحترام،\n'+(c.resp||'[اسم المسئول]')+(c.role?'\n'+c.role:'')+'\n'+(c.name||'')+(c.phone?'\nهاتف: '+c.phone:'');
+  return{subj:subj,body:body};
+}
+function renderEmail(){var p=emailParts();$('ct-subj').value=p.subj;if(!bodyDirty)$('ct-body').value=p.body}
+function copyText(t,btn){
+  var done=function(){var o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent=o},1400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+}
+function mailLink(gmail){
+  var to=(state.co.dirMail||'').trim(),s=$('ct-subj').value,b=$('ct-body').value;
+  if(gmail)return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+  return 'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+}
+
+/* ---------- قائمة المرفقات ---------- */
+var CKS=['إرسال الرسالة من البريد الإلكتروني الرسمي المعتمد للشركة','نسخة معتمدة من السجل التجاري أو الصناعي','صورة البطاقة الضريبية للمنشأة','صورة بطاقة الرقم القومي أو جواز سفر صاحب العمل أو رئيس مجلس الإدارة','بيان العاملين (الأسماء والأرقام القومية والأجور والمهن ومدة العقد) مختوماً بخاتم المنشأة بصيغة PDF','بيان العاملين نفسه بصيغة Excel','كل عقد في ملف PDF منفصل باسم العامل ورقمه القومي'];
+var ckState={};
+function renderCk(have,need){
+  var h='';
+  CKS.forEach(function(t,i){
+    var extra='';
+    if(i===0&&state.co.mail)extra=' <span class="auto">('+esc(state.co.mail)+')</span>';
+    if(i===6)extra=' <span class="auto">('+have+' من '+need+' ملف جاهز)</span>';
+    h+='<label><input type="checkbox" data-ck="'+i+'"'+(ckState[i]?' checked':'')+'><span>'+esc(t)+extra+'</span></label>';
+  });
+  $('ct-ck').innerHTML=h;
+}
+
+/* ---------- الاستيراد ---------- */
+function mapHeader(row){
+  var m={};
+  (row||[]).forEach(function(c,i){
+    var h=norm(c);if(!h)return;var k=null;
+    if(/(حدث|اجراء|event)/.test(h)&&/(تاريخ|date)/.test(h))k='evd';
+    else if(/(حدث|اجراء|event)/.test(h))k='ev';
+    else if(/(جنسيه|nationality)/.test(h))k='nat';
+    else if(/(قومي|جواز|هويه|passport|national|nid)/.test(h))k='nid';
+    else if(/(مهنه|وظيفه|حرفه|job|title|position)/.test(h))k='job';
+    else if(/(اجر|راتب|salary|wage)/.test(h))k='wage';
+    else if(/(مده|شهور|months|duration)/.test(h))k='months';
+    else if(/(نهايه|انتهاء|end)/.test(h))k='end';
+    else if(/(بدايه|التحاق|تعيين|start|بدء)/.test(h))k='start';
+    else if(/(نوع|محدد|type)/.test(h))k='type';
+    else if(/(اسم|name)/.test(h))k='name';
+    if(k&&m[k]===undefined)m[k]=i;
+  });
+  return m;
+}
+function cs(v){if(v==null)return '';if(typeof v==='number')return String(v);return String(v).trim()}
+function typeOf(v){var s=norm(v);if(!s)return '';if(/غير/.test(s))return 'open';if(/محدد|fixed/.test(s))return 'fixed';if(/مفتوح|open/.test(s))return 'open';return ''}
+function evOf(v){var s=norm(v);if(!s)return 'new';if(/عدم تجديد|دون تجديد|انتهاء|انتهي/.test(s))return 'nonrenew';if(/تجديد|renew/.test(s))return 'renew';if(/انهاء|فصل|استقاله|ترك|terminat/.test(s))return 'end';return 'new'}
+function rowsFromAoa(aoa){
+  var map=null,start=0;
+  for(var i=0;i<Math.min(aoa.length,15);i++){var m=mapHeader(aoa[i]);if(Object.keys(m).length>=3&&(m.name!==undefined||m.nid!==undefined)){map=m;start=i+1;break}}
+  var fb=false;
+  if(!map){map={name:0,nid:1,job:2,wage:3,start:4,type:5,end:6,months:7,ev:8,evd:9,nat:10};start=0;fb=true}
+  var out=[];
+  for(var r=start;r<aoa.length;r++){
+    var a=aoa[r]||[];function g(k){return map[k]===undefined?'':a[map[k]]}
+    var nm=cs(g('name'));if(/اجمالي|مجموع/.test(norm(nm)))continue;
+    var sp=parseDate(g('start')),row={name:nm,nid:clean(cs(g('nid'))),job:cs(g('job')),wage:cs(g('wage')),start:sp?dmy(sp):cs(g('start')),type:typeOf(cs(g('type'))),end:'',ev:evOf(cs(g('ev'))),evd:'',nat:cs(g('nat'))};
+    var ep=parseDate(g('end'));row.end=ep?dmy(ep):cs(g('end'));
+    var mo=pnum(g('months'));
+    if(!row.type&&(row.end||!isNaN(mo)))row.type='fixed';
+    if(!row.end&&!isNaN(mo)&&mo>0&&sp)row.end=dmy(addMonths(sp,Math.round(mo)));
+    var dp=parseDate(g('evd'));row.evd=dp?dmy(dp):cs(g('evd'));
+    if(isBlank(row))continue;
+    out.push(row);
+  }
+  return out;
+}
+function loadX(cb){
+  if(window.XLSX)return cb();
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  s.onload=function(){cb()};s.onerror=function(){say('ct-msg','تعذر تحميل مكتبة Excel. تأكد من اتصال الإنترنت ثم أعد المحاولة.','err')};
+  document.head.appendChild(s);
+}
+function handleFile(f){
+  if(!f)return;
+  if(f.size>15*1024*1024){say('ct-msg','الملف كبير جداً (الحد 15 ميجابايت).','err');return}
+  loadX(function(){
+    var fr=new FileReader();
+    fr.onerror=function(){say('ct-msg','تعذر قراءة الملف.','err')};
+    fr.onload=function(){
+      try{
+        var wb=XLSX.read(fr.result,{type:'array'}),aoa=[];
+        for(var i=0;i<wb.SheetNames.length;i++){var a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]],{header:1,raw:true,defval:''});if(a.length>1){aoa=a;break}}
+        var rows=rowsFromAoa(aoa);
+        if(!rows.length){say('ct-msg','لم يتم العثور على بيانات عاملين. حمّل النموذج واتبع أعمدته.','err');return}
+        if(rows.length>MAXR){say('ct-msg','عدد الصفوف أكبر من '+MAXR+'. قسّم الملف.','err');return}
+        state.rows=$('ct-rep').checked?rows:state.rows.filter(function(r){return !isBlank(r)}).concat(rows);
+        bodyDirty=false;renderTable();
+        var V=VER,ne=0;V.forEach(function(v){if(v)ne+=Object.keys(v.E).length});
+        say('ct-msg','تم استيراد '+rows.length+' صف. '+(ne?'تم اكتشاف '+ne+' خطأ، راجع القائمة أدناه.':'لا توجد أخطاء.'),ne?'inf':'ok');
+      }catch(e){say('ct-msg','تعذر فتح الملف. تأكد أنه Excel أو CSV سليم.','err')}
+    };
+    fr.readAsArrayBuffer(f);
+  });
+}
+
+/* ---------- البيان: Excel / طباعة ---------- */
+function typeText(r){return r.type==='open'?'غير محدد المدة':('محدد المدة'+(r.start&&r.end?' من '+dmy(parseDate(r.start))+' إلى '+dmy(parseDate(r.end)):''))}
+function evText(r){return r.ev==='new'?EVL['new']:EVL[r.ev]+(r.evd?' بتاريخ '+dmy(parseDate(r.evd)):'')}
+function siteText(){var c=state.co;return c.hq==='branch'?'فرع'+(c.loc?': '+c.loc:''):'المقر الرئيسي'+(c.loc?': '+c.loc:'')}
+function stmtAoa(){
+  var rows=included(),aoa=[['م','اسم العامل','الرقم القومي / جواز السفر','المهنة','الأجر المتفق عليه','تاريخ بداية العقد','نوع العقد ومدته','بيان الإجراء']];
+  rows.forEach(function(r,i){var w=pnum(r.wage);aoa.push([i+1,String(r.name).trim(),clean(r.nid),String(r.job).trim(),isNaN(w)?'':w,dmy(parseDate(r.start))||r.start,typeText(r),evText(r)])});
+  return aoa;
+}
+function buildWb(){
+  var c=state.co,ws=XLSX.utils.aoa_to_sheet(stmtAoa());
+  ws['!cols']=[{wch:5},{wch:32},{wch:20},{wch:22},{wch:14},{wch:14},{wch:34},{wch:30}];
+  var info=[['البيان','القيمة'],['اسم الشركة',c.name||''],['مقر العمل',siteText()],['الرقم التأميني للمنشأة',c.ins||''],['مديرية العمل المختصة',c.dir||''],['البريد الرسمي للشركة',c.mail||''],['اسم المسئول',c.resp||''],['صفته',c.role||''],['هاتف',c.phone||''],['تاريخ الإرسال',dmy(c.sendDate)],['عدد العقود',included().length],['المرجع','قرار وزير العمل رقم 214 لسنة 2025']];
+  var wi=XLSX.utils.aoa_to_sheet(info);wi['!cols']=[{wch:28},{wch:44}];
+  var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb,ws,'بيان العاملين');XLSX.utils.book_append_sheet(wb,wi,'بيانات المنشأة');
+  return wb;
+}
+function stmtName(ext){return 'بيان-العاملين-'+safeName(state.co.name||'المنشأة').slice(0,40)+'.'+ext}
+function saveBlob(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+function gate(){
+  if(!included().length){say('ct-msg','لا توجد عقود مطلوب إيداعها في البيان.','err');return false}
+  var ne=0;(VER.length?VER:infoAll()).forEach(function(v){if(v)ne+=Object.keys(v.E).length});ne+=coErr().length;
+  if(ne)return confirm('يوجد '+ne+' خطأ لم يتم تصحيحه. هل تريد المتابعة رغم ذلك؟');
+  return true;
+}
+function buildPrint(){
+  var c=state.co,rows=included(),h='<h2>بيان بأسماء العمال وأرقامهم القومية وأجورهم ومهنهم ومدة عقودهم</h2><div class="t2">(مرفق بإيداع عقود العمل – قرار وزير العمل رقم 214 لسنة 2025)</div><div class="mt">'+
+  '<span>اسم الشركة: <b>'+esc(c.name||'')+'</b></span><span>مقر العمل: <b>'+esc(siteText())+'</b></span><span>الرقم التأميني: <b>'+esc(c.ins||'')+'</b></span>'+
+  '<span>مديرية العمل: <b>'+esc(c.dir||'')+'</b></span><span>عدد العقود: <b>'+rows.length+'</b></span><span>تاريخ البيان: <b>'+esc(dmy(c.sendDate)||'      /     /')+'</b></span></div>'+
+  '<table><thead><tr><th>م</th><th>اسم العامل</th><th>الرقم القومي / جواز السفر</th><th>المهنة</th><th>الأجر</th><th>بداية العقد</th><th>نوع العقد ومدته</th><th>بيان الإجراء</th></tr></thead><tbody>';
+  rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td class="nm">'+esc(String(r.name).trim())+'</td><td>'+esc(clean(r.nid))+'</td><td class="rt">'+esc(String(r.job).trim())+'</td><td>'+esc(fmtW(r.wage))+'</td><td>'+esc(dmy(parseDate(r.start))||r.start)+'</td><td class="rt">'+esc(typeText(r))+'</td><td class="rt">'+esc(evText(r))+'</td></tr>'});
+  h+='</tbody></table><div class="sg"><div>ختم المنشأة</div><div>اسم وتوقيع المسئول'+(c.resp?'<br>'+esc(c.resp)+(c.role?' – '+esc(c.role):''):'')+'</div></div><div class="fn">يُختم هذا البيان بخاتم المنشأة ويُرفق بصيغة PDF مع نسخة Excel.</div>';
+  return h;
+}
+function cleanupPrint(){document.body.classList.remove('pct');var s=document.getElementById('ct-pg');if(s)s.remove();$('ct-pp').innerHTML=''}
+function doPrint(){
+  if(!gate())return;
+  $('ct-pp').innerHTML=buildPrint();
+  var s=document.createElement('style');s.id='ct-pg';s.textContent='@page{size:A4 landscape;margin:9mm}';document.head.appendChild(s);
+  document.body.classList.add('pct');
+  setTimeout(function(){try{window.print()}finally{setTimeout(cleanupPrint,1500)}},80);
+}
+window.addEventListener('afterprint',cleanupPrint);
+
+/* ---------- ZIP ---------- */
+var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){var c=-1;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+function zipBlob(files){
+  var enc=new TextEncoder(),parts=[],cd=[],off=0,n=new Date();
+  var dd=(((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate())&0xFFFF,tm=((n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1))&0xFFFF;
+  files.forEach(function(f){
+    var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,tm,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(lh.buffer,nm,f.data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,tm,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);off+=30+nm.length+sz;
+  });
+  var cs2=0;cd.forEach(function(b){cs2+=(b.byteLength!==undefined?b.byteLength:b.length)});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs2,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cd,[e.buffer]),{type:'application/zip'});
+}
+function collectZip(xlsBytes){
+  var M=matchFiles(),V=VER.length?VER:infoAll(),used={},list=[],p=[];
+  var enc=new TextEncoder();
+  list.push({name:stmtName('xlsx'),data:xlsBytes});
+  var pr=state.rows.map(function(r,i){
+    if(!V[i]||!V[i].inc||!M.map[i])return null;
+    var nm=contractName(r),b=nm.replace(/\.pdf$/,''),k=nm,c=2;while(used[k]){k=b+' ('+c+').pdf';c++}used[k]=1;
+    return M.map[i].arrayBuffer().then(function(buf){list.push({name:'العقود/'+k,data:new Uint8Array(buf)})});
+  }).filter(Boolean);
+  return Promise.all(pr).then(function(){
+    var e=emailParts();list.push({name:'نص الرسالة.txt',data:enc.encode('\uFEFF'+'إلى: '+(state.co.dirMail||'')+'\r\nالموضوع: '+$('ct-subj').value+'\r\n\r\n'+$('ct-body').value.replace(/\n/g,'\r\n'))});
+    return list;
+  });
+}
+
+/* ---------- ربط الأحداث ---------- */
+function init(){
+  buildCo();
+  var tb=$('ct-tb');
+  tb.addEventListener('input',function(e){var t=e.target,tr=t.closest('tr[data-i]');if(!tr||!t.getAttribute('data-k'))return;state.rows[+tr.dataset.i][t.getAttribute('data-k')]=t.value;refresh(false)});
+  tb.addEventListener('change',function(e){
+    var t=e.target,tr=t.closest('tr[data-i]');if(!tr)return;var k=t.getAttribute('data-k'),r=state.rows[+tr.dataset.i];if(!k)return;
+    r[k]=t.value;
+    if(k==='start'||k==='end'||k==='evd'){var p=parseDate(t.value);if(p){r[k]=dmy(p);t.value=r[k]}}
+    if(k==='nid'){r.nid=clean(t.value);t.value=r.nid}
+    if(k==='type'&&r.type==='fixed'&&!r.end&&parseDate(r.start)){}
+    bodyDirty=false;refresh(true);
+  });
+  tb.addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;state.rows.splice(+b.closest('tr[data-i]').dataset.i,1);renderTable()});
+  $('ct-up').addEventListener('click',function(){$('ct-file').click()});
+  $('ct-file').addEventListener('change',function(e){handleFile(e.target.files[0]);e.target.value=''});
+  var dz=$('ct-drop');
+  ['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('on')})});
+  ['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('on')})});
+  dz.addEventListener('drop',function(e){handleFile(e.dataTransfer&&e.dataTransfer.files[0])});
+  $('ct-add').addEventListener('click',function(){state.rows.push(newRow());renderTable();var x=root.querySelectorAll('#ct-tb tr[data-i] input[data-k="name"]');if(x.length)x[x.length-1].focus()});
+  $('ct-all').addEventListener('change',function(e){state.allInc=e.target.checked;bodyDirty=false;refresh(true)});
+  $('ct-tpl').addEventListener('click',function(){
+    loadX(function(){
+      var ws=XLSX.utils.aoa_to_sheet([['اسم العامل','الرقم القومي / جواز السفر','المهنة','الأجر','تاريخ بداية العقد','نوع العقد (محدد / غير محدد)','تاريخ نهاية العقد','مدة العقد (بالشهور)','الحدث (جديد / تجديد / انتهاء دون تجديد / إنهاء)','تاريخ الحدث','الجنسية (اختياري)']]);
+      ws['!cols']=[{wch:30},{wch:22},{wch:22},{wch:12},{wch:16},{wch:22},{wch:16},{wch:16},{wch:34},{wch:14},{wch:16}];
+      var h=XLSX.utils.aoa_to_sheet([['تعليمات'],['1) اكتب كل عقد في صف مستقل. الرقم القومي من 14 رقماً (أو رقم جواز السفر للأجنبي مع كتابة «أجنبي» في عمود الجنسية).'],['2) اجعل عمود الرقم القومي بصيغة «نص» (Text) حتى لا يغيّر Excel الأرقام.'],['3) للعقد المحدد المدة اكتب تاريخ النهاية أو المدة بالشهور (يُحسب تاريخ النهاية تلقائياً).'],['4) الحدث اختياري: إذا تُرك فارغاً يُعتبر «عقد جديد». للتجديد أو الإنهاء اكتب تاريخ الحدث ليُحسب آخر موعد للإيداع (15 يوماً).'],['5) التواريخ بصيغة يوم/شهر/سنة مثل 01/03/2026.']]);
+      h['!cols']=[{wch:110}];
+      var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+      XLSX.utils.book_append_sheet(wb,ws,'العقود');XLSX.utils.book_append_sheet(wb,h,'تعليمات');
+      XLSX.writeFile(wb,'نموذج-إيداع-عقود-العمل.xlsx');
+    });
+  });
+  /* ملفات العقود */
+  $('ct-pup').addEventListener('click',function(){$('ct-pfile').click()});
+  function addFiles(list){
+    var ok=[].filter.call(list||[],function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf'}),bad=(list?list.length:0)-ok.length;
+    ok.forEach(function(f){if(!state.files.some(function(x){return x.name===f.name&&x.size===f.size}))state.files.push(f)});
+    if(bad)say('ct-pmsg','تم تجاهل '+bad+' ملف ليس PDF.','inf');
+    refresh(true);
+  }
+  $('ct-pfile').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+  var pd=$('ct-pdrop');
+  ['dragenter','dragover'].forEach(function(n){pd.addEventListener(n,function(e){e.preventDefault();pd.classList.add('on')})});
+  ['dragleave','drop'].forEach(function(n){pd.addEventListener(n,function(e){e.preventDefault();pd.classList.remove('on')})});
+  pd.addEventListener('drop',function(e){addFiles(e.dataTransfer&&e.dataTransfer.files)});
+  $('ct-pclr').addEventListener('click',function(){state.files=[];refresh(true)});
+  /* الرسالة */
+  $('ct-body').addEventListener('input',function(){bodyDirty=true});
+  $('ct-regen').addEventListener('click',function(){bodyDirty=false;renderEmail()});
+  $('ct-csubj').addEventListener('click',function(e){copyText($('ct-subj').value,e.currentTarget)});
+  $('ct-cbody').addEventListener('click',function(e){copyText($('ct-body').value,e.currentTarget)});
+  $('ct-mailto').addEventListener('click',function(){location.href=mailLink(false)});
+  $('ct-gmail').addEventListener('click',function(){window.open(mailLink(true),'_blank','noopener')});
+  /* مخرجات */
+  $('ct-print').addEventListener('click',doPrint);
+  $('ct-xls').addEventListener('click',function(){if(!gate())return;loadX(function(){XLSX.writeFile(buildWb(),stmtName('xlsx'))})});
+  $('ct-zip').addEventListener('click',function(){
+    if(!gate())return;
+    var tot=0;state.files.forEach(function(f){tot+=f.size});
+    if(tot>400*1024*1024){say('ct-msg','حجم الملفات كبير جداً لتجميعه في المتصفح (أكثر من 400 ميجابايت). قسّم الحزمة.','err');return}
+    say('ct-msg','جارٍ تجهيز الحزمة…','inf');
+    loadX(function(){
+      var xb=new Uint8Array(XLSX.write(buildWb(),{type:'array',bookType:'xlsx'}));
+      collectZip(xb).then(function(list){saveBlob(zipBlob(list),'إيداع-عقود-'+safeName(state.co.name||'المنشأة').slice(0,40)+'.zip');say('ct-msg','تم تجهيز الحزمة ('+list.length+' ملف).','ok')}).catch(function(){say('ct-msg','تعذر تجهيز الحزمة.','err')});
+    });
+  });
+  $('ct-ck').addEventListener('change',function(e){var i=e.target.getAttribute('data-ck');if(i!==null)ckState[i]=e.target.checked});
+  renderTable();
+}
+init();
+window.__ct={state:state,rowsFromAoa:rowsFromAoa,info:info,zipBlob:zipBlob,emailParts:emailParts,matchFiles:matchFiles,collectZip:collectZip,run:function(){refresh(true)},renderTable:renderTable};
 })();
 
 </script>
