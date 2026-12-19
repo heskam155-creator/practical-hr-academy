@@ -1724,8 +1724,9 @@ var root=document.getElementById('v-contracts');if(!root)return;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var CUT='2025-09-01',MAXR=3000;
+var DIRS=[['القاهرة','cairo.gov@labour.gov.eg'],['الدقهلية','Daka.gov@labour.gov.eg'],['المنوفية','meno.gov@labour.gov.eg'],['بني سويف','BaniSweif.it@labour.gov.eg'],['شمال سيناء','sinai.gov@labour.gov.eg'],['سوهاج','Sohag.it@labour.gov.eg'],['القليوبية','qalu.gov@labour.gov.eg'],['دمياط','Dam.gov@labour.gov.eg'],['الوادي الجديد','wadi.it@labour.gov.eg'],['الجيزة','Giza.gov@labour.gov.eg'],['المنيا','min.gov@labour.gov.eg'],['جنوب سيناء','sina.gov@labour.gov.eg'],['مطروح','matrouh.gov@labour.gov.eg'],['كفر الشيخ','elSheikh.gov@labour.gov.eg'],['قنا','Qana.it@labour.gov.eg'],['الفيوم','fay.gov@labour.gov.eg'],['البحر الأحمر','redsea.it@labour.gov.eg'],['بورسعيد','Port.gov@labour.gov.eg'],['أسوان','aswan.gov@labour.gov.eg'],['أسيوط','assiut.gov@labour.gov.eg'],['الإسكندرية','alx.it@labour.gov.eg'],['الإسماعيلية','ism.gov@labour.gov.eg'],['الأقصر','luxor.gov@labour.gov.eg'],['البحيرة','beh.gov@labour.gov.eg'],['السويس','suez.it@labour.gov.eg']];
 var EVL={'new':'عقد جديد',renew:'تجديد العقد',nonrenew:'انتهاء دون تجديد',end:'إنهاء العقد'};
-var CO=[['name','اسم الشركة / المنشأة','text'],['hq','مقر العمل','sel'],['loc','اسم أو عنوان الفرع / المقر','text'],['ins','الرقم التأميني للمنشأة','num',9],['dir','مديرية العمل المختصة','text'],['dirMail','البريد الإلكتروني للمديرية','email'],['mail','البريد الرسمي المعتمد للشركة (المرسِل)','email'],['resp','اسم المسئول عن الإرسال','text'],['role','صفته','text'],['phone','هاتف للتواصل','text'],['sendDate','تاريخ الإرسال','date'],['minw','الحد الأدنى للأجور (للتنبيه فقط)','number']];
+var CO=[['name','اسم الشركة / المنشأة','text'],['hq','مقر العمل','sel'],['loc','اسم أو عنوان الفرع / المقر','text'],['ins','الرقم التأميني للمنشأة','num',9],['dirSel','اختر المديرية (يملأ الاسم والبريد تلقائياً)','dsel'],['dir','مديرية القوى العاملة المختصة','text'],['dirMail','البريد الإلكتروني للمديرية','email'],['mail','البريد الرسمي المعتمد للشركة (المرسِل)','email'],['resp','اسم المسئول عن الإرسال','text'],['role','صفته','text'],['phone','هاتف للتواصل','text'],['sendDate','تاريخ الإرسال','date'],['minw','الحد الأدنى للأجور (للتنبيه فقط)','number']];
 var state={co:{hq:'main',minw:8500},rows:[],files:[],allInc:false};
 var bodyDirty=false;
 
@@ -1839,7 +1840,8 @@ function buildCo(){
   var h='';
   CO.forEach(function(f){
     var k=f[0],t=f[2],inp;
-    if(t==='sel')inp='<select data-co="'+k+'"><option value="main">المقر الرئيسي</option><option value="branch">فرع</option></select>';
+    if(t==='dsel'){inp='<select data-co="dirSel"><option value="">— اختر المديرية —</option>';DIRS.forEach(function(d,i){inp+='<option value="'+i+'">'+esc(d[0])+'</option>'});inp+='<option value="other">أخرى (كتابة يدوية)</option></select>'}
+    else if(t==='sel')inp='<select data-co="'+k+'"><option value="main">المقر الرئيسي</option><option value="branch">فرع</option></select>';
     else if(t==='email')inp='<input type="text" dir="ltr" inputmode="email" data-co="'+k+'" autocomplete="off" placeholder="name@company.com">';
     else if(t==='date')inp='<input type="date" data-co="'+k+'">';
     else if(t==='number')inp='<input type="number" inputmode="decimal" min="0" data-co="'+k+'">';
@@ -1849,7 +1851,14 @@ function buildCo(){
   $('ct-co').innerHTML=h;
   [].forEach.call(root.querySelectorAll('[data-co]'),function(i){
     var k=i.getAttribute('data-co');i.value=state.co[k]!=null?state.co[k]:'';
-    var fn=function(){state.co[k]=i.value;showCoMsg();refresh(false)};
+    var fn=function(){
+      state.co[k]=i.value;
+      if(k==='dirSel'&&i.value!==''&&i.value!=='other'){
+        var d=DIRS[+i.value];state.co.dir='مديرية القوى العاملة بـ'.replace('بـ','ب')+d[0];state.co.dirMail=d[1];
+        ['dir','dirMail'].forEach(function(x){var el=root.querySelector('[data-co="'+x+'"]');if(el)el.value=state.co[x]});
+        bodyDirty=false;
+      }
+      showCoMsg();refresh(false)};
     i.addEventListener('input',fn);i.addEventListener('change',fn);
   });
   showCoMsg();
